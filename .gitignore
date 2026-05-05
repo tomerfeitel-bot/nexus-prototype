@@ -1,0 +1,8 @@
+# Configuration with API keys
+js/config.js
+
+# Dependencies
+node_modules/
+
+# Local server smoke-test logs
+server-*.txt

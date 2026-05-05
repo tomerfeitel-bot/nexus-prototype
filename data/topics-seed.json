@@ -1,0 +1,777 @@
+[
+  {
+    "id": "semiconductors",
+    "name": "Semiconductors",
+    "sources": [
+      {
+        "type": "reddit",
+        "title": "How export controls are reshaping AI chip supply chains",
+        "url": "https://www.reddit.com/r/geopolitics/comments/1bq9k3q/how_export_controls_are_reshaping_ai_chip_supply/",
+        "blockSize": "small"
+      },
+      {
+        "type": "youtube",
+        "title": "Inside the global chip war: fabs, policy, and power",
+        "url": "https://www.youtube.com/watch?v=xMoADouJ8P4",
+        "imageUrl": "https://img.youtube.com/vi/xMoADouJ8P4/hqdefault.jpg",
+        "blockSize": "hero"
+      },
+      {
+        "type": "news",
+        "title": "U.S. expands restrictions on advanced chip exports",
+        "url": "https://www.reuters.com/technology/us-expands-restrictions-advanced-chip-exports-2026-03-14/",
+        "blockSize": "medium"
+      },
+      {
+        "type": "image",
+        "title": "Wafer fabrication line at a semiconductor plant",
+        "url": "https://unsplash.com/photos/1517077304055-6e89abbf09b0",
+        "imageUrl": "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=1200&q=80",
+        "blockSize": "large"
+      },
+      {
+        "type": "wikipedia",
+        "title": "CHIPS and Science Act",
+        "url": "https://en.wikipedia.org/wiki/CHIPS_and_Science_Act",
+        "blockSize": "medium"
+      },
+      {
+        "type": "hackernews",
+        "title": "TSMC and geopolitics: why fabs are strategic assets",
+        "url": "https://news.ycombinator.com/item?id=43829102",
+        "blockSize": "small"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q-chip-1",
+        "text": "Why are chip export controls now a top foreign-policy tool?",
+        "askedBy": "maya",
+        "answer": "Advanced chips sit at the center of AI and defense systems, so limiting access can slow military and industrial catch-up without direct conflict.",
+        "sources": [
+          {
+            "title": "U.S. expands restrictions on advanced chip exports",
+            "url": "https://www.reuters.com/technology/us-expands-restrictions-advanced-chip-exports-2026-03-14/"
+          },
+          {
+            "title": "CHIPS and Science Act",
+            "url": "https://en.wikipedia.org/wiki/CHIPS_and_Science_Act"
+          }
+        ]
+      },
+      {
+        "id": "q-chip-2",
+        "text": "Will these controls speed up domestic manufacturing?",
+        "askedBy": "dani",
+        "answer": "They can accelerate local investment, but fabs still depend on global tooling, materials, and specialist talent, so results are uneven by region.",
+        "sources": [
+          {
+            "title": "Inside the global chip war: fabs, policy, and power",
+            "url": "https://www.youtube.com/watch?v=xMoADouJ8P4"
+          },
+          {
+            "title": "TSMC and geopolitics: why fabs are strategic assets",
+            "url": "https://news.ycombinator.com/item?id=43829102"
+          }
+        ]
+      }
+    ],
+    "posts": [
+      {
+        "id": "p-chip-1",
+        "text": "Semiconductors went from supply-chain story to full geopolitical doctrine in just a few years.",
+        "postedBy": "ronit",
+        "createdAt": "2026-04-26T10:15:00Z"
+      }
+    ],
+    "connections": [
+      "ai",
+      "artemis",
+      "fusion",
+      "black-sea"
+    ],
+    "nodeSize": 4
+  },
+  {
+    "id": "black-sea",
+    "name": "Black Sea",
+    "sources": [
+      {
+        "type": "reddit",
+        "title": "Shipping lanes and insurance risk in the Black Sea",
+        "url": "https://www.reddit.com/r/CredibleDefense/comments/1c6s8my/shipping_lanes_and_insurance_risk_in_the_black/",
+        "blockSize": "small"
+      },
+      {
+        "type": "youtube",
+        "title": "How maritime corridors changed the grain flow map",
+        "url": "https://www.youtube.com/watch?v=M7lc1UVf-VE",
+        "imageUrl": "https://img.youtube.com/vi/M7lc1UVf-VE/hqdefault.jpg",
+        "blockSize": "large"
+      },
+      {
+        "type": "news",
+        "title": "Black Sea grain routes face renewed security pressure",
+        "url": "https://www.ft.com/content/8a52d59b-5f1a-4eb0-ae2e-0f3d8ebd7f94",
+        "blockSize": "medium"
+      },
+      {
+        "type": "image",
+        "title": "Map of Black Sea littoral states",
+        "url": "https://unsplash.com/photos/1500530855697-b586d89ba3ee",
+        "imageUrl": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80",
+        "blockSize": "hero"
+      },
+      {
+        "type": "wikipedia",
+        "title": "Black Sea grain initiative",
+        "url": "https://en.wikipedia.org/wiki/Black_Sea_Grain_Initiative",
+        "blockSize": "medium"
+      },
+      {
+        "type": "hackernews",
+        "title": "Satellite data and open-source vessel tracking in conflict zones",
+        "url": "https://news.ycombinator.com/item?id=43791842",
+        "blockSize": "small"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q-blacksea-1",
+        "text": "Why does the Black Sea corridor matter outside the region?",
+        "askedBy": "elad",
+        "answer": "It affects global food pricing because grain export reliability influences import costs across Africa, the Middle East, and parts of Asia.",
+        "sources": [
+          {
+            "title": "Black Sea grain routes face renewed security pressure",
+            "url": "https://www.ft.com/content/8a52d59b-5f1a-4eb0-ae2e-0f3d8ebd7f94"
+          },
+          {
+            "title": "Black Sea grain initiative",
+            "url": "https://en.wikipedia.org/wiki/Black_Sea_Grain_Initiative"
+          }
+        ]
+      },
+      {
+        "id": "q-blacksea-2",
+        "text": "Can open-source tracking reduce uncertainty?",
+        "askedBy": "tamar",
+        "answer": "It cannot remove risk, but it improves visibility on route use and disruptions, which helps insurers and shippers make faster decisions.",
+        "sources": [
+          {
+            "title": "Satellite data and open-source vessel tracking in conflict zones",
+            "url": "https://news.ycombinator.com/item?id=43791842"
+          },
+          {
+            "title": "Shipping lanes and insurance risk in the Black Sea",
+            "url": "https://www.reddit.com/r/CredibleDefense/comments/1c6s8my/shipping_lanes_and_insurance_risk_in_the_black/"
+          }
+        ]
+      }
+    ],
+    "posts": [
+      {
+        "id": "p-blacksea-1",
+        "text": "The hidden story is maritime insurance pricing, not just naval movement.",
+        "postedBy": "lior",
+        "createdAt": "2026-04-24T18:40:00Z"
+      },
+      {
+        "id": "p-blacksea-2",
+        "text": "Food security headlines are really logistics headlines.",
+        "postedBy": "neta",
+        "createdAt": "2026-04-25T09:05:00Z"
+      }
+    ],
+    "connections": [
+      "heatwaves",
+      "semiconductors",
+      "fusion",
+      "artemis"
+    ],
+    "nodeSize": 4
+  },
+  {
+    "id": "ai",
+    "name": "AI",
+    "sources": [
+      {
+        "type": "reddit",
+        "title": "What tasks do you trust your coding copilot with now?",
+        "url": "https://www.reddit.com/r/programming/comments/1d0r8u2/what_tasks_do_you_trust_your_coding_copilot_with/",
+        "blockSize": "small"
+      },
+      {
+        "type": "youtube",
+        "title": "Day in the life with AI copilots in product teams",
+        "url": "https://www.youtube.com/watch?v=hBCRlHGo8nk",
+        "imageUrl": "https://img.youtube.com/vi/hBCRlHGo8nk/hqdefault.jpg",
+        "blockSize": "large"
+      },
+      {
+        "type": "news",
+        "title": "Enterprises shift from AI pilots to workflow integration",
+        "url": "https://www.bloomberg.com/news/articles/2026-02-11/enterprises-shift-from-ai-pilots-to-workflow-integration",
+        "blockSize": "medium"
+      },
+      {
+        "type": "image",
+        "title": "Collaborative software engineering workspace",
+        "url": "https://unsplash.com/photos/developers-working-at-monitors-Xq1ntWruZQI",
+        "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
+        "blockSize": "hero"
+      },
+      {
+        "type": "wikipedia",
+        "title": "Intelligent virtual assistant",
+        "url": "https://en.wikipedia.org/wiki/Intelligent_virtual_assistant",
+        "blockSize": "medium"
+      },
+      {
+        "type": "hackernews",
+        "title": "Show HN: Internal copilot for legacy code modernization",
+        "url": "https://news.ycombinator.com/item?id=43922037",
+        "blockSize": "small"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q-copilot-1",
+        "text": "Where do copilots create the most value today?",
+        "askedBy": "ori",
+        "answer": "Teams report the biggest wins in repetitive drafting, documentation updates, and first-pass code scaffolding rather than fully autonomous delivery.",
+        "sources": [
+          {
+            "title": "Enterprises shift from AI pilots to workflow integration",
+            "url": "https://www.bloomberg.com/news/articles/2026-02-11/enterprises-shift-from-ai-pilots-to-workflow-integration"
+          },
+          {
+            "title": "What tasks do you trust your coding copilot with now?",
+            "url": "https://www.reddit.com/r/programming/comments/1d0r8u2/what_tasks_do_you_trust_your_coding_copilot_with/"
+          }
+        ]
+      },
+      {
+        "id": "q-copilot-2",
+        "text": "What still blocks broad adoption in large companies?",
+        "askedBy": "yael",
+        "answer": "Security controls, auditability, and integration with existing knowledge systems remain the main blockers, not model quality alone.",
+        "sources": [
+          {
+            "title": "Show HN: Internal copilot for legacy code modernization",
+            "url": "https://news.ycombinator.com/item?id=43922037"
+          },
+          {
+            "title": "Intelligent virtual assistant",
+            "url": "https://en.wikipedia.org/wiki/Intelligent_virtual_assistant"
+          }
+        ]
+      },
+      {
+        "id": "q-copilot-3",
+        "text": "Will copilots replace junior roles?",
+        "askedBy": "amit",
+        "answer": "Current patterns suggest role redesign rather than replacement, with juniors spending less time on boilerplate and more time on review and system understanding.",
+        "sources": [
+          {
+            "title": "Day in the life with AI copilots in product teams",
+            "url": "https://www.youtube.com/watch?v=hBCRlHGo8nk"
+          },
+          {
+            "title": "Enterprises shift from AI pilots to workflow integration",
+            "url": "https://www.bloomberg.com/news/articles/2026-02-11/enterprises-shift-from-ai-pilots-to-workflow-integration"
+          }
+        ]
+      }
+    ],
+    "posts": [
+      {
+        "id": "p-copilot-1",
+        "text": "The productivity jump is real, but only after teams rewrite their review process.",
+        "postedBy": "shira",
+        "createdAt": "2026-04-27T07:50:00Z"
+      }
+    ],
+    "connections": [
+      "semiconductors",
+      "streaming",
+      "k-pop",
+      "artemis"
+    ],
+    "nodeSize": 4
+  },
+  {
+    "id": "fusion",
+    "name": "Fusion",
+    "sources": [
+      {
+        "type": "reddit",
+        "title": "What counts as net gain in fusion reporting?",
+        "url": "https://www.reddit.com/r/science/comments/1cxy79d/what_counts_as_net_gain_in_fusion_reporting/",
+        "blockSize": "small"
+      },
+      {
+        "type": "youtube",
+        "title": "Fusion 101: tokamaks, stellarators, and ignition claims",
+        "url": "https://www.youtube.com/watch?v=fzL3qf4KLR0",
+        "imageUrl": "https://img.youtube.com/vi/fzL3qf4KLR0/hqdefault.jpg",
+        "blockSize": "large"
+      },
+      {
+        "type": "news",
+        "title": "Private fusion firms raise new capital after milestone tests",
+        "url": "https://www.wsj.com/science/energy/private-fusion-firms-raise-new-capital-after-milestone-tests-2c4fdd11",
+        "blockSize": "medium"
+      },
+      {
+        "type": "image",
+        "title": "Tokamak reactor hall",
+        "url": "https://unsplash.com/photos/1462331940025-496dfbfc7564",
+        "imageUrl": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=80",
+        "blockSize": "hero"
+      },
+      {
+        "type": "wikipedia",
+        "title": "Nuclear fusion",
+        "url": "https://en.wikipedia.org/wiki/Nuclear_fusion",
+        "blockSize": "medium"
+      },
+      {
+        "type": "hackernews",
+        "title": "Helion and Commonwealth: engineering timelines compared",
+        "url": "https://news.ycombinator.com/item?id=43877254",
+        "blockSize": "small"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q-fusion-1",
+        "text": "Are recent fusion milestones commercially meaningful?",
+        "askedBy": "noam",
+        "answer": "They are meaningful for physics validation, but commercial deployment still depends on cost, reliability, and long-duration operation.",
+        "sources": [
+          {
+            "title": "Nuclear fusion",
+            "url": "https://en.wikipedia.org/wiki/Nuclear_fusion"
+          },
+          {
+            "title": "Private fusion firms raise new capital after milestone tests",
+            "url": "https://www.wsj.com/science/energy/private-fusion-firms-raise-new-capital-after-milestone-tests-2c4fdd11"
+          }
+        ]
+      },
+      {
+        "id": "q-fusion-2",
+        "text": "How should policymakers treat fusion in climate planning?",
+        "askedBy": "adi",
+        "answer": "Fusion is best treated as a long-horizon option while near-term decarbonization still relies on existing renewables, grids, and storage deployment.",
+        "sources": [
+          {
+            "title": "Fusion 101: tokamaks, stellarators, and ignition claims",
+            "url": "https://www.youtube.com/watch?v=fzL3qf4KLR0"
+          },
+          {
+            "title": "What counts as net gain in fusion reporting?",
+            "url": "https://www.reddit.com/r/science/comments/1cxy79d/what_counts_as_net_gain_in_fusion_reporting/"
+          }
+        ]
+      }
+    ],
+    "posts": [
+      {
+        "id": "p-fusion-1",
+        "text": "Investors are funding timelines, but grids need real capacity now.",
+        "postedBy": "dana",
+        "createdAt": "2026-04-22T13:20:00Z"
+      }
+    ],
+    "connections": [
+      "heatwaves",
+      "artemis",
+      "semiconductors"
+    ],
+    "nodeSize": 3
+  },
+  {
+    "id": "artemis",
+    "name": "Artemis",
+    "sources": [
+      {
+        "type": "reddit",
+        "title": "Artemis mission timeline and what could slip next",
+        "url": "https://www.reddit.com/r/space/comments/1d2w6pf/artemis_mission_timeline_and_what_could_slip_next/",
+        "blockSize": "small"
+      },
+      {
+        "type": "youtube",
+        "title": "NASA Artemis architecture explained",
+        "url": "https://www.youtube.com/watch?v=vqzq1Wy9wfs",
+        "imageUrl": "https://img.youtube.com/vi/vqzq1Wy9wfs/hqdefault.jpg",
+        "blockSize": "hero"
+      },
+      {
+        "type": "news",
+        "title": "International partners reaffirm lunar infrastructure goals",
+        "url": "https://www.space.com/international-partners-reaffirm-lunar-infrastructure-goals",
+        "blockSize": "medium"
+      },
+      {
+        "type": "image",
+        "title": "Orion spacecraft near the Moon",
+        "url": "https://unsplash.com/photos/1446776811953-b23d57bd21aa",
+        "imageUrl": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=80",
+        "blockSize": "large"
+      },
+      {
+        "type": "wikipedia",
+        "title": "Artemis program",
+        "url": "https://en.wikipedia.org/wiki/Artemis_program",
+        "blockSize": "medium"
+      },
+      {
+        "type": "hackernews",
+        "title": "Lunar logistics is the hard part, not the launch",
+        "url": "https://news.ycombinator.com/item?id=43801294",
+        "blockSize": "small"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q-artemis-1",
+        "text": "Why does Artemis matter beyond symbolism?",
+        "askedBy": "itay",
+        "answer": "Artemis is building operational capabilities for deep-space missions, international standards, and lunar resource experiments that shape long-term space strategy.",
+        "sources": [
+          {
+            "title": "Artemis program",
+            "url": "https://en.wikipedia.org/wiki/Artemis_program"
+          },
+          {
+            "title": "International partners reaffirm lunar infrastructure goals",
+            "url": "https://www.space.com/international-partners-reaffirm-lunar-infrastructure-goals"
+          }
+        ]
+      },
+      {
+        "id": "q-artemis-2",
+        "text": "What is the biggest schedule risk now?",
+        "askedBy": "sivan",
+        "answer": "Integration complexity across life support, lunar landers, and mission safety certification remains the largest source of delay risk.",
+        "sources": [
+          {
+            "title": "NASA Artemis architecture explained",
+            "url": "https://www.youtube.com/watch?v=vqzq1Wy9wfs"
+          },
+          {
+            "title": "Artemis mission timeline and what could slip next",
+            "url": "https://www.reddit.com/r/space/comments/1d2w6pf/artemis_mission_timeline_and_what_could_slip_next/"
+          }
+        ]
+      }
+    ],
+    "posts": [
+      {
+        "id": "p-artemis-1",
+        "text": "Space policy is becoming industrial policy with a Moon flavor.",
+        "postedBy": "gili",
+        "createdAt": "2026-04-20T21:10:00Z"
+      },
+      {
+        "id": "p-artemis-2",
+        "text": "The lunar program is a coalition test as much as a technical one.",
+        "postedBy": "oren",
+        "createdAt": "2026-04-23T11:45:00Z"
+      }
+    ],
+    "connections": [
+      "fusion",
+      "semiconductors",
+      "black-sea",
+      "ai"
+    ],
+    "nodeSize": 4
+  },
+  {
+    "id": "heatwaves",
+    "name": "Heatwaves",
+    "sources": [
+      {
+        "type": "reddit",
+        "title": "Heatwave adaptation ideas that cities are actually using",
+        "url": "https://www.reddit.com/r/environment/comments/1d4cs1n/heatwave_adaptation_ideas_that_cities_are_using/",
+        "blockSize": "small"
+      },
+      {
+        "type": "youtube",
+        "title": "Why urban heat islands are getting worse",
+        "url": "https://www.youtube.com/watch?v=WAqNDArb70M",
+        "imageUrl": "https://img.youtube.com/vi/WAqNDArb70M/hqdefault.jpg",
+        "blockSize": "large"
+      },
+      {
+        "type": "news",
+        "title": "Record temperatures stretch power grids across multiple regions",
+        "url": "https://www.apnews.com/article/record-temperatures-power-grid-stress-2026",
+        "blockSize": "medium"
+      },
+      {
+        "type": "image",
+        "title": "Temperature anomaly world map",
+        "url": "https://unsplash.com/photos/1504701954957-2010ec3bcec1",
+        "imageUrl": "https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?auto=format&fit=crop&w=1200&q=80",
+        "blockSize": "hero"
+      },
+      {
+        "type": "wikipedia",
+        "title": "Heat wave",
+        "url": "https://en.wikipedia.org/wiki/Heat_wave",
+        "blockSize": "medium"
+      },
+      {
+        "type": "hackernews",
+        "title": "Interactive map of wet-bulb heat risk by city",
+        "url": "https://news.ycombinator.com/item?id=43910521",
+        "blockSize": "small"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q-heat-1",
+        "text": "Why are heatwaves becoming more disruptive to infrastructure?",
+        "askedBy": "michal",
+        "answer": "Heat stresses grids, transport surfaces, and water systems simultaneously, so failures now cascade across services rather than staying isolated.",
+        "sources": [
+          {
+            "title": "Record temperatures stretch power grids across multiple regions",
+            "url": "https://www.apnews.com/article/record-temperatures-power-grid-stress-2026"
+          },
+          {
+            "title": "Heat wave",
+            "url": "https://en.wikipedia.org/wiki/Heat_wave"
+          }
+        ]
+      },
+      {
+        "id": "q-heat-2",
+        "text": "What adaptation strategy has immediate payoff?",
+        "askedBy": "bar",
+        "answer": "Targeted cooling centers, shaded transit routes, and neighborhood alert systems usually deliver faster protection than long procurement-heavy projects.",
+        "sources": [
+          {
+            "title": "Heatwave adaptation ideas that cities are actually using",
+            "url": "https://www.reddit.com/r/environment/comments/1d4cs1n/heatwave_adaptation_ideas_that_cities_are_using/"
+          },
+          {
+            "title": "Interactive map of wet-bulb heat risk by city",
+            "url": "https://news.ycombinator.com/item?id=43910521"
+          }
+        ]
+      }
+    ],
+    "posts": [
+      {
+        "id": "p-heat-1",
+        "text": "Heatwaves are no longer seasonal anomalies, they are planning assumptions.",
+        "postedBy": "lia",
+        "createdAt": "2026-04-28T06:30:00Z"
+      }
+    ],
+    "connections": [
+      "fusion",
+      "black-sea",
+      "streaming",
+      "k-pop"
+    ],
+    "nodeSize": 4
+  },
+  {
+    "id": "k-pop",
+    "name": "K-pop",
+    "sources": [
+      {
+        "type": "reddit",
+        "title": "How fandom coordination shapes chart outcomes",
+        "url": "https://www.reddit.com/r/kpop/comments/1d1qv4h/how_fandom_coordination_shapes_chart_outcomes/",
+        "blockSize": "small"
+      },
+      {
+        "type": "youtube",
+        "title": "The global mechanics of K-pop fan campaigns",
+        "url": "https://www.youtube.com/watch?v=9bZkp7q19f0",
+        "imageUrl": "https://img.youtube.com/vi/9bZkp7q19f0/hqdefault.jpg",
+        "blockSize": "large"
+      },
+      {
+        "type": "news",
+        "title": "Music platforms rethink moderation around coordinated fan activity",
+        "url": "https://www.theverge.com/2026/3/18/music-platforms-moderation-coordinated-fan-activity",
+        "blockSize": "medium"
+      },
+      {
+        "type": "image",
+        "title": "Concert crowd lightsticks at arena show",
+        "url": "https://unsplash.com/photos/concert-crowd-with-lights-HN-5Z6AmxrM",
+        "imageUrl": "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=80",
+        "blockSize": "hero"
+      },
+      {
+        "type": "wikipedia",
+        "title": "K-pop",
+        "url": "https://en.wikipedia.org/wiki/K-pop",
+        "blockSize": "medium"
+      },
+      {
+        "type": "hackernews",
+        "title": "Data visualization of cross-platform fandom mobilization",
+        "url": "https://news.ycombinator.com/item?id=43860473",
+        "blockSize": "small"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q-kpop-1",
+        "text": "Why are fandoms so effective at cross-platform mobilization?",
+        "askedBy": "ella",
+        "answer": "They combine clear campaign goals, social identity, and fast coordination loops across chat, video, and streaming platforms.",
+        "sources": [
+          {
+            "title": "How fandom coordination shapes chart outcomes",
+            "url": "https://www.reddit.com/r/kpop/comments/1d1qv4h/how_fandom_coordination_shapes_chart_outcomes/"
+          },
+          {
+            "title": "The global mechanics of K-pop fan campaigns",
+            "url": "https://www.youtube.com/watch?v=9bZkp7q19f0"
+          }
+        ]
+      },
+      {
+        "id": "q-kpop-2",
+        "text": "Is this mostly culture or mostly platform design?",
+        "askedBy": "ziv",
+        "answer": "It is both: culture provides motivation while platform mechanics determine reach, amplification speed, and moderation boundaries.",
+        "sources": [
+          {
+            "title": "Music platforms rethink moderation around coordinated fan activity",
+            "url": "https://www.theverge.com/2026/3/18/music-platforms-moderation-coordinated-fan-activity"
+          },
+          {
+            "title": "K-pop",
+            "url": "https://en.wikipedia.org/wiki/K-pop"
+          }
+        ]
+      }
+    ],
+    "posts": [
+      {
+        "id": "p-kpop-1",
+        "text": "Fandom strategy now looks like distributed product marketing.",
+        "postedBy": "nir",
+        "createdAt": "2026-04-21T16:25:00Z"
+      }
+    ],
+    "connections": [
+      "streaming",
+      "ai",
+      "heatwaves"
+    ],
+    "nodeSize": 3
+  },
+  {
+    "id": "streaming",
+    "name": "Streaming",
+    "sources": [
+      {
+        "type": "reddit",
+        "title": "How many subscriptions does one fan need now?",
+        "url": "https://www.reddit.com/r/cordcutters/comments/1d6b0rm/how_many_subscriptions_does_one_fan_need_now/",
+        "blockSize": "small"
+      },
+      {
+        "type": "youtube",
+        "title": "The economics behind fragmented sports rights",
+        "url": "https://www.youtube.com/watch?v=J0axr4R7iCQ",
+        "imageUrl": "https://img.youtube.com/vi/J0axr4R7iCQ/hqdefault.jpg",
+        "blockSize": "large"
+      },
+      {
+        "type": "news",
+        "title": "Leagues pursue split-rights strategy across digital platforms",
+        "url": "https://www.sportspromedia.com/news/leagues-split-rights-strategy-digital-platforms-2026/",
+        "blockSize": "medium"
+      },
+      {
+        "type": "image",
+        "title": "Living room with multiple streaming screens",
+        "url": "https://unsplash.com/photos/modern-tv-and-living-room-setup-bn-D2bCvpik",
+        "imageUrl": "https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=1200&q=80",
+        "blockSize": "hero"
+      },
+      {
+        "type": "wikipedia",
+        "title": "Sports broadcasting contracts",
+        "url": "https://en.wikipedia.org/wiki/Sports_broadcasting_contract",
+        "blockSize": "medium"
+      },
+      {
+        "type": "hackernews",
+        "title": "Building a personal match finder across fragmented feeds",
+        "url": "https://news.ycombinator.com/item?id=43930012",
+        "blockSize": "small"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q-stream-1",
+        "text": "Why are rights packages becoming more fragmented?",
+        "askedBy": "yarden",
+        "answer": "Leagues maximize revenue by unbundling packages for different markets and devices, even though that increases friction for fans.",
+        "sources": [
+          {
+            "title": "Leagues pursue split-rights strategy across digital platforms",
+            "url": "https://www.sportspromedia.com/news/leagues-split-rights-strategy-digital-platforms-2026/"
+          },
+          {
+            "title": "Sports broadcasting contracts",
+            "url": "https://en.wikipedia.org/wiki/Sports_broadcasting_contract"
+          }
+        ]
+      },
+      {
+        "id": "q-stream-2",
+        "text": "What can reduce the fan experience gap?",
+        "askedBy": "gal",
+        "answer": "Unified discovery, clearer schedule metadata, and simpler pass bundles usually matter more to users than marginal video-quality improvements.",
+        "sources": [
+          {
+            "title": "How many subscriptions does one fan need now?",
+            "url": "https://www.reddit.com/r/cordcutters/comments/1d6b0rm/how_many_subscriptions_does_one_fan_need_now/"
+          },
+          {
+            "title": "Building a personal match finder across fragmented feeds",
+            "url": "https://news.ycombinator.com/item?id=43930012"
+          }
+        ]
+      }
+    ],
+    "posts": [
+      {
+        "id": "p-stream-1",
+        "text": "Rights fragmentation is now a product design problem, not just a licensing problem.",
+        "postedBy": "tal",
+        "createdAt": "2026-04-27T19:12:00Z"
+      },
+      {
+        "id": "p-stream-2",
+        "text": "Discovery UX decides whether people churn, not only price.",
+        "postedBy": "rom",
+        "createdAt": "2026-04-26T14:55:00Z"
+      }
+    ],
+    "connections": [
+      "k-pop",
+      "ai",
+      "heatwaves"
+    ],
+    "nodeSize": 3
+  }
+]

@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Nexus topic page prototype">
   <title>Nexus Topic Prototype</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <style>
     :root {
       --bg: #f5f1e8; --bg-2: #e8eee7; --ink: #11151b; --muted: #626b75; --quiet: #89919a;
@@ -295,13 +296,13 @@
       document.title=`${topic.name} / Nexus Topic Prototype`;
 
       const topbar=el("header","topbar");
-      const wordmark=document.createElement("a");wordmark.className="wordmark";wordmark.href="/index.html";wordmark.innerHTML="NEXUS <span>prototype</span>";
+      const wordmark=document.createElement("a");wordmark.className="wordmark";wordmark.href="index.html";wordmark.innerHTML="NEXUS <span>prototype</span>";
       const picker=el("nav","topic-picker");
       topics.forEach(t=>{const a=document.createElement("a");a.className=t.id===topic.id?"topic-tab is-active":"topic-tab";a.href=`?id=${encodeURIComponent(t.id)}`;a.textContent=t.name;picker.append(a);});
       const actions=el("div","nav-actions");
       const theme=el("button","theme-toggle","dark");theme.type="button";
-      const live=document.createElement("a");live.className="ghost-button";live.href=`/topic.html?id=${encodeURIComponent(topic.id)}`;live.textContent="live page";
-      const map=document.createElement("a");map.className="solid-button";map.href="/map.html";map.textContent="map";
+      const live=document.createElement("a");live.className="ghost-button";live.href=`topic.html?id=${encodeURIComponent(topic.id)}`;live.textContent="live page";
+      const map=document.createElement("a");map.className="solid-button";map.href="map.html";map.textContent="map";
       actions.append(theme,live,map);topbar.append(wordmark,picker,actions);
 
       const hero=el("section","hero"),heroMain=el("section","hero-main"),heroContent=el("div","hero-content");
@@ -403,9 +404,15 @@
 
       theme.addEventListener("click",()=>{const d=document.documentElement.dataset.theme==="dark";document.documentElement.dataset.theme=d?"light":"dark";theme.textContent=d?"dark":"light";});
     }
-
-    const SEED=[{"id":"ai","name":"AI","sources":[{"type":"reddit","title":"What tasks do you trust your coding copilot with now?","url":"https://www.reddit.com/r/programming/comments/1d0r8u2/what_tasks_do_you_trust_your_coding_copilot_with/","blockSize":"small"},{"type":"youtube","title":"Day in the life with AI copilots in product teams","url":"https://www.youtube.com/watch?v=hBCRlHGo8nk","imageUrl":"https://img.youtube.com/vi/hBCRlHGo8nk/hqdefault.jpg","blockSize":"large"},{"type":"news","title":"Enterprises shift from AI pilots to workflow integration","url":"https://www.bloomberg.com/news/articles/2026-02-11/enterprises-shift-from-ai-pilots-to-workflow-integration","blockSize":"medium"},{"type":"image","title":"Collaborative software engineering workspace","url":"https://unsplash.com/photos/developers-working-at-monitors-Xq1ntWruZQI","imageUrl":"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80","blockSize":"hero"},{"type":"wikipedia","title":"Intelligent virtual assistant","url":"https://en.wikipedia.org/wiki/Intelligent_virtual_assistant","blockSize":"medium"},{"type":"hackernews","title":"Show HN: Internal copilot for legacy code modernization","url":"https://news.ycombinator.com/item?id=43922037","blockSize":"small"}],"questions":[{"id":"q-copilot-1","text":"Where do copilots create the most value today?","askedBy":"ori","answer":"Teams report the biggest wins in repetitive drafting, documentation updates, and first-pass code scaffolding rather than fully autonomous delivery.","sources":[{"title":"Enterprises shift from AI pilots to workflow integration","url":"https://www.bloomberg.com/news/articles/2026-02-11/enterprises-shift-from-ai-pilots-to-workflow-integration"},{"title":"What tasks do you trust your coding copilot with now?","url":"https://www.reddit.com/r/programming/comments/1d0r8u2/what_tasks_do_you_trust_your_coding_copilot_with/"}]},{"id":"q-copilot-2","text":"What still blocks broad adoption in large companies?","askedBy":"yael","answer":"Security controls, auditability, and integration with existing knowledge systems remain the main blockers, not model quality alone.","sources":[{"title":"Show HN: Internal copilot for legacy code modernization","url":"https://news.ycombinator.com/item?id=43922037"},{"title":"Intelligent virtual assistant","url":"https://en.wikipedia.org/wiki/Intelligent_virtual_assistant"}]}],"posts":[{"id":"p-copilot-1","text":"The productivity jump is real, but only after teams rewrite their review process.","postedBy":"shira","createdAt":"2026-04-27T07:50:00Z"}],"connections":["semiconductors","streaming","k-pop","artemis"],"nodeSize":4},{"id":"semiconductors","name":"Semiconductors","sources":[{"type":"reddit","title":"How export controls are reshaping AI chip supply chains","url":"https://www.reddit.com/r/geopolitics/comments/1bq9k3q/how_export_controls_are_reshaping_ai_chip_supply/","blockSize":"small"},{"type":"youtube","title":"Inside the global chip war: fabs, policy, and power","url":"https://www.youtube.com/watch?v=xMoADouJ8P4","imageUrl":"https://img.youtube.com/vi/xMoADouJ8P4/hqdefault.jpg","blockSize":"hero"},{"type":"news","title":"U.S. expands restrictions on advanced chip exports","url":"https://www.reuters.com/technology/us-expands-restrictions-advanced-chip-exports-2026-03-14/","blockSize":"medium"},{"type":"image","title":"Wafer fabrication line at a semiconductor plant","url":"https://unsplash.com/photos/1517077304055-6e89abbf09b0","imageUrl":"https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=1200&q=80","blockSize":"large"},{"type":"wikipedia","title":"CHIPS and Science Act","url":"https://en.wikipedia.org/wiki/CHIPS_and_Science_Act","blockSize":"medium"},{"type":"hackernews","title":"TSMC and geopolitics: why fabs are strategic assets","url":"https://news.ycombinator.com/item?id=43829102","blockSize":"small"}],"questions":[{"id":"q-chip-1","text":"Why are chip export controls now a top foreign-policy tool?","askedBy":"maya","answer":"Advanced chips sit at the center of AI and defense systems, so limiting access can slow military and industrial catch-up without direct conflict.","sources":[{"title":"U.S. expands restrictions on advanced chip exports","url":"https://www.reuters.com/technology/us-expands-restrictions-advanced-chip-exports-2026-03-14/"},{"title":"CHIPS and Science Act","url":"https://en.wikipedia.org/wiki/CHIPS_and_Science_Act"}]}],"posts":[{"id":"p-chip-1","text":"Semiconductors went from supply-chain story to full geopolitical doctrine in just a few years.","postedBy":"ronit","createdAt":"2026-04-26T10:15:00Z"}],"connections":["ai","artemis","fusion","black-sea"],"nodeSize":4}];
-    render(SEED,getParam("id")||"ai");
+    fetch("/data/topics-seed.json")
+      .then((response) => {
+        if (!response.ok) throw new Error("Could not load local seed data.");
+        return response.json();
+      })
+      .then((topics) => render(topics, getParam("id") || "ai"))
+      .catch((error) => {
+        document.getElementById("app").replaceChildren(el("p", "empty", error.message));
+      });
   </script>
 </body>
 </html>

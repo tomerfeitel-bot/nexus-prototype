@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nexus maps trending topics through sourced cards, AI answers with citations, and public discussion.">
+  <meta property="og:title" content="Nexus">
+  <meta property="og:description" content="Explore sourced trending topics, connected context maps, and AI answers with citations.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="favicon.svg">
+  <meta name="theme-color" content="#1b1814">
+  <title>Nexus</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="https://js.puter.com/v2/"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/opening.css">
+</head>
+<body>
+  <main id="app" class="opening-screen">
+    <header class="top-bar">
+      <a class="nexus-logo" href="index.html" aria-label="Nexus home">NEXUS</a>
+      <label class="search-shell" aria-label="Search topics">
+        <input type="text" value="" placeholder="Search topics">
+      </label>
+      <a class="map-button" href="map.html">map</a>
+    </header>
+
+    <section id="trending-cards" class="trending-grid" aria-label="Trending topics"></section>
+  </main>
+
+  <script id="nexus-opening-fallback" type="application/json">
+    {
+      "trending": [
+        "semiconductors",
+        "ai",
+        "heatwaves",
+        "streaming"
+      ],
+      "topics": [
+        {
+          "id": "semiconductors",
+          "name": "Semiconductors",
+          "sources": [
+            { "type": "youtube", "title": "Inside the global chip war: fabs, policy, and power", "url": "https://www.youtube.com/watch?v=xMoADouJ8P4", "imageUrl": "https://img.youtube.com/vi/xMoADouJ8P4/hqdefault.jpg", "blockSize": "hero" },
+            { "type": "image", "title": "Wafer fabrication line at a semiconductor plant", "url": "https://unsplash.com/photos/1517077304055-6e89abbf09b0", "imageUrl": "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=1200&q=80", "blockSize": "large" },
+            { "type": "wikipedia", "title": "CHIPS and Science Act", "url": "https://en.wikipedia.org/wiki/CHIPS_and_Science_Act", "blockSize": "medium" },
+            { "type": "news", "title": "U.S. expands restrictions on advanced chip exports", "url": "https://www.reuters.com/technology/us-expands-restrictions-advanced-chip-exports-2026-03-14/", "blockSize": "medium" },
+            { "type": "hackernews", "title": "TSMC and geopolitics: why fabs are strategic assets", "url": "https://news.ycombinator.com/item?id=43829102", "blockSize": "small" }
+          ]
+        },
+        {
+          "id": "ai",
+          "name": "AI",
+          "sources": [
+            { "type": "youtube", "title": "Day in the life with AI copilots in product teams", "url": "https://www.youtube.com/watch?v=hBCRlHGo8nk", "imageUrl": "https://img.youtube.com/vi/hBCRlHGo8nk/hqdefault.jpg", "blockSize": "large" },
+            { "type": "image", "title": "Collaborative software engineering workspace", "url": "https://unsplash.com/photos/developers-working-at-monitors-Xq1ntWruZQI", "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80", "blockSize": "hero" },
+            { "type": "wikipedia", "title": "Intelligent virtual assistant", "url": "https://en.wikipedia.org/wiki/Intelligent_virtual_assistant", "blockSize": "medium" },
+            { "type": "news", "title": "Enterprises shift from AI pilots to workflow integration", "url": "https://www.bloomberg.com/news/articles/2026-02-11/enterprises-shift-from-ai-pilots-to-workflow-integration", "blockSize": "medium" },
+            { "type": "hackernews", "title": "Show HN: Internal copilot for legacy code modernization", "url": "https://news.ycombinator.com/item?id=43922037", "blockSize": "small" }
+          ]
+        },
+        {
+          "id": "heatwaves",
+          "name": "Heatwaves",
+          "sources": [
+            { "type": "youtube", "title": "Why urban heat islands are getting worse", "url": "https://www.youtube.com/watch?v=WAqNDArb70M", "imageUrl": "https://img.youtube.com/vi/WAqNDArb70M/hqdefault.jpg", "blockSize": "large" },
+            { "type": "image", "title": "Temperature anomaly world map", "url": "https://unsplash.com/photos/1504701954957-2010ec3bcec1", "imageUrl": "https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?auto=format&fit=crop&w=1200&q=80", "blockSize": "hero" },
+            { "type": "wikipedia", "title": "Heat wave", "url": "https://en.wikipedia.org/wiki/Heat_wave", "blockSize": "medium" },
+            { "type": "news", "title": "Record temperatures stretch power grids across multiple regions", "url": "https://www.apnews.com/article/record-temperatures-power-grid-stress-2026", "blockSize": "medium" },
+            { "type": "hackernews", "title": "Interactive map of wet-bulb heat risk by city", "url": "https://news.ycombinator.com/item?id=43910521", "blockSize": "small" }
+          ]
+        },
+        {
+          "id": "streaming",
+          "name": "Streaming",
+          "sources": [
+            { "type": "youtube", "title": "The economics behind fragmented sports rights", "url": "https://www.youtube.com/watch?v=J0axr4R7iCQ", "imageUrl": "https://img.youtube.com/vi/J0axr4R7iCQ/hqdefault.jpg", "blockSize": "large" },
+            { "type": "image", "title": "Living room with multiple streaming screens", "url": "https://unsplash.com/photos/modern-tv-and-living-room-setup-bn-D2bCvpik", "imageUrl": "https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=1200&q=80", "blockSize": "hero" },
+            { "type": "wikipedia", "title": "Sports broadcasting contracts", "url": "https://en.wikipedia.org/wiki/Sports_broadcasting_contract", "blockSize": "medium" },
+            { "type": "news", "title": "Leagues pursue split-rights strategy across digital platforms", "url": "https://www.sportspromedia.com/news/leagues-split-rights-strategy-digital-platforms-2026/", "blockSize": "medium" },
+            { "type": "hackernews", "title": "Building a personal match finder across fragmented feeds", "url": "https://news.ycombinator.com/item?id=43930012", "blockSize": "small" }
+          ]
+        }
+      ]
+    }
+  </script>
+
+  <script src="js/config.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/sources.js"></script>
+  <script src="js/render.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nexus topic pages collect sourced context, cited AI answers, and public discussion in a warm dark interface.">
+  <meta property="og:title" content="Nexus Topic">
+  <meta property="og:description" content="Read sourced context, ask cited AI questions, and follow related public posts on Nexus.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="favicon.svg">
+  <meta name="theme-color" content="#1b1814">
+  <title>Nexus Topic</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="https://js.puter.com/v2/"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/topic.css">
+</head>
+<body>
+  <main id="app" class="topic-screen">
+    <p class="topic-loading">Loading topic from local seed data...</p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/sources.js"></script>
+  <script src="js/render.js"></script>
+</body>
+</html>

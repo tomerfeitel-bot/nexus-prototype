@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nexus · Feed Prototype</title>
+  <style>
+    :root {
+      --accent: #62c7bf;
+      --accent-strong: #168e9a;
+      --paper: #101615;
+      --muted: #263432;
+      --soft: #4d6260;
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f8fbfa;
+      height: 100vh;
+      overflow: hidden;
+      color: var(--paper);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .top-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 66px;
+      z-index: 80;
+      display: grid;
+      grid-template-columns: 160px 1fr 100px;
+      align-items: center;
+      gap: 16px;
+      padding: 0 24px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.72) 70%, transparent 100%);
+    }
+
+    .nexus-logo {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--paper);
+    }
+
+    .search-shell input {
+      width: 100%;
+      border: 1px solid rgba(22,142,154,0.32);
+      background: rgba(255,255,255,0.84);
+      color: #101615;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.2;
+      backdrop-filter: blur(12px);
+    }
+
+    .search-shell input:focus { outline: none; border-color: rgba(22,142,154,0.62); }
+    .search-shell input::placeholder { color: rgba(38,52,50,0.58); }
+
+    .map-button {
+      justify-self: end;
+      border: 1px solid rgba(22,142,154,0.34);
+      background: rgba(255,255,255,0.86);
+      color: #101615;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+    }
+
+    .feed {
+      position: fixed;
+      inset: 0;
+      overflow-y: scroll;
+      overscroll-behavior-y: contain;
+      scroll-snap-type: y mandatory;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: 100vh;
+      gap: 0;
+      background: #f8fbfa;
+    }
+
+    .card {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: minmax(74px, auto);
+      grid-auto-flow: row;
+      gap: 8px;
+      height: 100%;
+      overflow: hidden;
+      background: #ffffff;
+      cursor: pointer;
+      scroll-snap-align: start;
+      z-index: 1;
+      animation: card-enter 560ms ease var(--delay, 0ms) both;
+      isolation: isolate;
+      padding: 86px 14px 48px;
+    }
+
+    /* clips background colour to card bounds without clipping images */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      z-index: 0;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      pointer-events: none;
+      background: transparent;
+    }
+
+    @keyframes card-enter {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* single global vignette — sits above all cards so hover never changes it */
+    .global-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom,
+          rgba(255,255,255,0.56) 0%,
+          rgba(255,255,255,0.0)  11%,
+          rgba(255,255,255,0.0)  54%,
+          rgba(255,255,255,0.62) 100%);
+    }
+
+    .c-img {
+      position: relative !important;
+      z-index: 3;
+      order: 3;
+      overflow: hidden;
+      border-radius: 3px;
+      box-shadow: 0 12px 28px rgba(21,45,47,0.18), 0 2px 8px rgba(21,45,47,0.14);
+      background: rgba(255,255,255,0.9);
+      max-width: calc(100% - 28px);
+      width: auto !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      transform: none !important;
+    }
+
+    .c-img[style*="right:-"] { right: auto !important; }
+    .c-img[style*="left:-"] { left: auto !important; }
+
+    .card .c-img:nth-of-type(1) {
+      grid-column: 3 / 5;
+      grid-row: span 3;
+      min-height: 210px;
+      aspect-ratio: 4 / 3 !important;
+    }
+
+    .card .c-img:nth-of-type(2) {
+      grid-column: span 2;
+      grid-row: span 2;
+      aspect-ratio: 4 / 3 !important;
+    }
+
+    .card .c-img:nth-of-type(3) {
+      grid-column: span 2;
+      grid-row: span 2;
+      aspect-ratio: 16 / 10 !important;
+    }
+
+    .c-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 320ms ease;
+      filter: none;
+    }
+
+    /* ── Text elements ── */
+    .c-topic {
+      position: relative !important;
+      z-index: 10;
+      order: 1;
+      grid-column: 1 / 3;
+      align-self: end;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.35rem, 4.4vw, 4.2rem);
+      line-height: 0.98;
+      font-weight: 900;
+      letter-spacing: 0;
+      color: #050807;
+      text-shadow: 0 2px 18px rgba(255,255,255,0.9), 0 0 42px rgba(255,255,255,0.72);
+      padding-bottom: 8px;
+      border-bottom: 3px double rgba(16,22,21,0.82);
+    }
+
+    /* one-line topic description */
+    .c-desc {
+      position: relative !important;
+      z-index: 10;
+      order: 2;
+      grid-column: 1 / 3;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      max-width: none !important;
+      font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+      line-height: 1.48;
+      color: var(--muted);
+      font-weight: 500;
+      padding: 9px 10px;
+      border: 1px solid rgba(64,78,76,0.14);
+      border-radius: 6px;
+      background: rgba(250,251,249,0.86);
+      box-shadow: 0 6px 18px rgba(25,45,45,0.08);
+    }
+
+    .c-hl {
+      position: relative !important;
+      z-index: 10;
+      order: 4;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      max-width: none !important;
+      text-align: left !important;
+      padding: 9px 10px 10px;
+      border: 1px solid rgba(64,78,76,0.18);
+      border-radius: 6px;
+      background: rgba(244,246,243,0.9);
+      box-shadow: 0 8px 22px rgba(25,45,45,0.12);
+      backdrop-filter: blur(4px);
+    }
+
+    .card .c-hl {
+      grid-column: span 1;
+      align-self: start;
+      min-height: 92px;
+      border-radius: 2px;
+    }
+
+    .card .c-hl:nth-of-type(4n) {
+      grid-column: span 2;
+      border-left: 4px solid var(--accent);
+    }
+
+    .card .c-hl:nth-of-type(5n) {
+      background: rgba(236,243,241,0.96);
+    }
+
+    .c-src {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .c-txt {
+      font-size: clamp(0.9rem, 1.05vw, 1rem);
+      line-height: 1.32;
+      color: #0b1110;
+      font-weight: 600;
+      text-shadow: none;
+    }
+
+    .c-txt.sm {
+      font-size: clamp(0.84rem, 0.98vw, 0.94rem);
+      color: var(--soft);
+      line-height: 1.42;
+      font-weight: 500;
+    }
+
+    /* thin rule */
+    .c-rule {
+      position: relative !important;
+      z-index: 10;
+      order: 5;
+      grid-column: 1 / -1;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      height: 1px;
+      background: rgba(22,142,154,0.24);
+    }
+
+    /* stat badge */
+    .c-stat {
+      position: relative !important;
+      z-index: 10;
+      order: 7;
+      grid-column: 3 / 5;
+      align-self: end;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: rgba(16,22,21,0.72);
+      font-weight: 700;
+    }
+
+    .c-related {
+      position: relative !important;
+      z-index: 10;
+      order: 7;
+      grid-column: 1 / 3;
+      align-self: end;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      justify-content: flex-start !important;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .c-rel-label {
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(16,22,21,0.72);
+      margin-right: 2px;
+      font-weight: 700;
+    }
+
+    .c-rel-tag {
+      font-size: 0.76rem;
+      letter-spacing: 0.03em;
+      color: #0f3739;
+      border: 1px solid rgba(22,142,154,0.46);
+      background: rgba(226,249,247,0.72);
+      border-radius: 3px;
+      padding: 3px 8px;
+      font-weight: 700;
+    }
+
+    .site-footer {
+      position: fixed;
+      left: 50%; bottom: 10px;
+      transform: translateX(-50%);
+      z-index: 90;
+      border: 1px solid rgba(22,142,154,0.3);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.88);
+      color: rgba(16,22,21,0.72);
+      padding: 6px 14px;
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .proto-badge {
+      position: fixed;
+      top: 76px; left: 16px;
+      z-index: 90;
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(22,142,154,0.86);
+      border: 1px solid rgba(22,142,154,0.34);
+      border-radius: 4px;
+      padding: 3px 7px;
+      pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+      .top-bar { grid-template-columns: 1fr 80px; padding: 0 14px; }
+      .nexus-logo { display: none; }
+      .feed { grid-template-columns: 1fr; }
+      .card {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        overflow-y: auto;
+      }
+      .c-topic,
+      .c-desc,
+      .card .c-img:nth-of-type(1),
+      .card .c-img:nth-of-type(2),
+      .card .c-img:nth-of-type(3) {
+        grid-column: 1 / -1;
+        grid-row: auto;
+      }
+      .c-topic { font-size: clamp(2.15rem, 12vw, 3.2rem); }
+    }
+  </style>
+</head>
+<body>
+
+<header class="top-bar">
+  <a class="nexus-logo" href="#">NEXUS</a>
+  <label class="search-shell"><input type="text" placeholder="Search topics"></label>
+  <button class="map-button">Map</button>
+</header>
+
+<main class="feed">
+
+  <!-- ══ PAIR 1: Semiconductors + AI ══ -->
+
+  <a class="card" href="#" style="--delay:0ms">
+    <div class="c-vignette"></div>
+
+    <!-- img1: wafer fab — upper right -->
+    <figure class="c-img" style="width:60%;aspect-ratio:4/3;top:6%;right:3%;transform:rotate(2.2deg)">
+      <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=900" alt="" loading="eager">
+    </figure>
+    <!-- img2: circuit board — left, mid -->
+    <figure class="c-img" style="width:52%;aspect-ratio:1;top:32%;left:3%;transform:rotate(-2.8deg)">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700" alt="" loading="eager">
+    </figure>
+    <!-- img3: chip — lower right, tiny bleed -->
+    <figure class="c-img" style="width:46%;aspect-ratio:3/2;top:57%;right:-9%;transform:rotate(1.6deg)">
+      <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=600" alt="" loading="eager">
+    </figure>
+
+    <div class="c-rule" style="top:29%;left:14px;right:16px"></div>
+
+    <!-- Headlines spread across all zones -->
+    <div class="c-hl" style="top:32%;left:16px;max-width:38%">
+      <span class="c-src">YouTube</span>
+      <p class="c-txt">Inside the global chip war: fabs, policy, and power</p>
+    </div>
+
+    <div class="c-hl" style="top:43%;right:18px;max-width:36%;text-align:right">
+      <span class="c-src">News</span>
+      <p class="c-txt">U.S. expands restrictions on advanced chip exports to China</p>
+    </div>
+
+    <div class="c-hl" style="top:54%;left:18px;max-width:40%">
+      <span class="c-src">Wikipedia</span>
+      <p class="c-txt sm">Transistors now etched at 3 nm — a thousand times thinner than a human hair</p>
+    </div>
+
+    <div class="c-hl" style="top:64%;right:18px;max-width:35%;text-align:right">
+      <span class="c-src">Reuters</span>
+      <p class="c-txt">Intel breaks ground on new Ohio fab with $20 bn federal backing</p>
+    </div>
+
+    <div class="c-rule" style="top:76%;left:14px;right:16px"></div>
+
+    <h2 class="c-topic" style="top:11%;left:18px;right:18px">Semicon&shy;ductors</h2>
+
+    <p class="c-desc" style="top:23%;left:18px;right:22px;max-width:72%">
+      The race to control chip manufacturing is redrawing alliances and rewriting industrial policy in real time.
+    </p>
+
+    <div class="c-hl" style="top:74%;left:24px;max-width:34%">
+      <span class="c-src">Hacker News</span>
+      <p class="c-txt">TSMC and geopolitics: why fabs are strategic assets</p>
+    </div>
+
+    <div class="c-related" style="bottom:2%;left:18px">
+      <span class="c-rel-label">See also</span>
+      <span class="c-rel-tag">AI</span>
+      <span class="c-rel-tag">Trade</span>
+      <span class="c-rel-tag">Energy</span>
+    </div>
+    <div class="c-stat" style="bottom:2%;right:14px">5 sources · 3 connections</div>
+  </a>
+
+  <a class="card" href="#" style="--delay:55ms">
+    <div class="c-vignette"></div>
+
+    <!-- img1: workspace — slight bleed left -->
+    <figure class="c-img" style="width:58%;aspect-ratio:3/2;top:8%;left:-8%;transform:rotate(-1.8deg)">
+      <img src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=800" alt="" loading="eager">
+    </figure>
+    <!-- img2: AI visual — right, portrait -->
+    <figure class="c-img" style="width:44%;aspect-ratio:2/3;top:3%;right:2%;transform:rotate(3deg)">
+      <img src="https://images.unsplash.com/photo-1555255707-c07966088b7b?w=500" alt="" loading="eager">
+    </figure>
+    <!-- img3: code terminal — lower right -->
+    <figure class="c-img" style="width:52%;aspect-ratio:16/9;top:58%;right:3%;transform:rotate(-1.5deg)">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700" alt="" loading="eager">
+    </figure>
+
+    <div class="c-rule" style="top:28%;left:14px;right:16px"></div>
+
+    <div class="c-hl" style="top:33%;right:20px;max-width:38%;text-align:right">
+      <span class="c-src">YouTube</span>
+      <p class="c-txt">Day in the life with AI copilots in product teams</p>
+    </div>
+
+    <div class="c-hl" style="top:44%;left:22px;max-width:36%">
+      <span class="c-src">News</span>
+      <p class="c-txt">Enterprises shift from AI pilots to full workflow integration</p>
+    </div>
+
+    <div class="c-hl" style="top:53%;right:20px;max-width:36%;text-align:right">
+      <span class="c-src">Wikipedia</span>
+      <p class="c-txt sm">LLMs now write, review, and deploy production code in live engineering orgs</p>
+    </div>
+
+    <div class="c-hl" style="top:63%;left:16px;max-width:40%">
+      <span class="c-src">Bloomberg</span>
+      <p class="c-txt">AI coding tools cut ticket-to-PR time by 40% at mid-size firms</p>
+    </div>
+
+    <div class="c-rule" style="top:77%;left:14px;right:16px"></div>
+
+    <h2 class="c-topic" style="top:11%;left:18px;right:18px">AI</h2>
+
+    <p class="c-desc" style="top:23%;left:18px;right:22px;max-width:76%">
+      Artificial intelligence is moving from experimental pilots to the core infrastructure of knowledge work.
+    </p>
+
+    <div class="c-hl" style="top:75%;left:28px;max-width:32%">
+      <span class="c-src">Hacker News</span>
+      <p class="c-txt">Show HN: Internal copilot for legacy code modernization</p>
+    </div>
+
+    <div class="c-related" style="bottom:2%;right:14px;justify-content:flex-end">
+      <span class="c-rel-label">See also</span>
+      <span class="c-rel-tag">Semiconductors</span>
+      <span class="c-rel-tag">Labour</span>
+    </div>
+    <div class="c-stat" style="bottom:2%;left:14px">5 sources · 4 connections</div>
+  </a>
+
+  <!-- ══ PAIR 2: Heatwaves + Streaming ══ -->
+
+  <a class="card" href="#" style="--delay:0ms">
+    <div class="c-vignette"></div>
+
+    <figure class="c-img" style="width:72%;aspect-ratio:16/9;top:5%;right:2%;transform:rotate(0.8deg)">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/c0/Global_temperature_anomaly_map.png" alt="" loading="lazy">
+    </figure>
+    <figure class="c-img" style="width:46%;aspect-ratio:1;top:33%;left:3%;transform:rotate(-2.4deg)">
+      <img src="https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=600" alt="" loading="lazy">
+    </figure>
+    <!-- tiny bleed right -->
+    <figure class="c-img" style="width:50%;aspect-ratio:4/3;top:56%;right:-8%;transform:rotate(1.8deg)">
+      <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600" alt="" loading="lazy">
+    </figure>
+
+    <div class="c-rule" style="top:30%;left:14px;right:16px"></div>
+
+    <div class="c-hl" style="top:32%;left:24px;max-width:34%">
+      <span class="c-src">YouTube</span>
+      <p class="c-txt">Why urban heat islands are getting worse</p>
+    </div>
+
+    <div class="c-hl" style="top:42%;right:14px;max-width:39%;text-align:right">
+      <span class="c-src">AP News</span>
+      <p class="c-txt">Record temperatures stretch power grids across multiple regions</p>
+    </div>
+
+    <div class="c-hl" style="top:53%;left:16px;max-width:43%">
+      <span class="c-src">Wikipedia</span>
+      <p class="c-txt sm">Wet-bulb temperatures above 35°C exceed human survivability without mechanical cooling</p>
+    </div>
+
+    <div class="c-hl" style="top:64%;right:24px;max-width:35%;text-align:right">
+      <span class="c-src">Guardian</span>
+      <p class="c-txt">India's 2026 season sets most consecutive extreme-heat-day record</p>
+    </div>
+
+    <div class="c-rule" style="top:78%;left:14px;right:16px"></div>
+
+    <h2 class="c-topic" style="top:11%;left:18px;right:18px">Heatwaves</h2>
+
+    <p class="c-desc" style="top:23%;left:18px;right:22px;max-width:78%">
+      Extreme heat is intensifying faster than models predicted, threatening health, agriculture, and power grids simultaneously.
+    </p>
+
+    <div class="c-hl" style="top:75%;left:30px;max-width:34%">
+      <span class="c-src">Hacker News</span>
+      <p class="c-txt">Interactive map of wet-bulb heat risk by city</p>
+    </div>
+
+    <div class="c-related" style="bottom:2%;left:18px">
+      <span class="c-rel-label">See also</span>
+      <span class="c-rel-tag">Climate</span>
+      <span class="c-rel-tag">Energy</span>
+    </div>
+    <div class="c-stat" style="bottom:2%;right:14px">5 sources · 3 connections</div>
+  </a>
+
+  <a class="card" href="#" style="--delay:55ms">
+    <div class="c-vignette"></div>
+
+    <!-- slight bleed left -->
+    <figure class="c-img" style="width:60%;aspect-ratio:16/9;top:7%;left:-7%;transform:rotate(2deg)">
+      <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=800" alt="" loading="lazy">
+    </figure>
+    <figure class="c-img" style="width:42%;aspect-ratio:9/16;top:3%;right:2%;transform:rotate(-2.4deg)">
+      <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=500" alt="" loading="lazy">
+    </figure>
+    <figure class="c-img" style="width:50%;aspect-ratio:4/3;top:57%;left:4%;transform:rotate(-1.4deg)">
+      <img src="https://images.unsplash.com/photo-1461151304267-38535e780c79?w=600" alt="" loading="lazy">
+    </figure>
+
+    <div class="c-rule" style="top:29%;left:14px;right:16px"></div>
+
+    <div class="c-hl" style="top:33%;right:26px;max-width:36%;text-align:right">
+      <span class="c-src">YouTube</span>
+      <p class="c-txt">The economics behind fragmented sports rights</p>
+    </div>
+
+    <div class="c-hl" style="top:43%;left:14px;max-width:39%">
+      <span class="c-src">SportsPro</span>
+      <p class="c-txt">Leagues pursue split-rights strategy across digital platforms</p>
+    </div>
+
+    <div class="c-hl" style="top:54%;right:22px;max-width:39%;text-align:right">
+      <span class="c-src">Wikipedia</span>
+      <p class="c-txt sm">Global streaming subscribers surpassed cable TV households worldwide in 2023</p>
+    </div>
+
+    <div class="c-hl" style="top:63%;left:26px;max-width:36%">
+      <span class="c-src">Variety</span>
+      <p class="c-txt">Netflix, Amazon, and Apple now hold more live sports than ESPN</p>
+    </div>
+
+    <div class="c-rule" style="top:77%;left:14px;right:16px"></div>
+
+    <h2 class="c-topic" style="top:11%;left:18px;right:18px">Streaming</h2>
+
+    <p class="c-desc" style="top:23%;left:18px;right:22px;max-width:74%">
+      Sports rights are fragmenting across platforms as leagues chase revenue from a crowded streaming market.
+    </p>
+
+    <div class="c-hl" style="top:75%;left:24px;max-width:34%">
+      <span class="c-src">Hacker News</span>
+      <p class="c-txt">Building a personal match finder across fragmented feeds</p>
+    </div>
+
+    <div class="c-related" style="bottom:2%;right:14px;justify-content:flex-end">
+      <span class="c-rel-label">See also</span>
+      <span class="c-rel-tag">Sports</span>
+      <span class="c-rel-tag">Media</span>
+    </div>
+    <div class="c-stat" style="bottom:2%;left:14px">5 sources · 3 connections</div>
+  </a>
+
+  <!-- ══ PAIR 3: Climate Change + Space ══ -->
+
+  <a class="card" href="#" style="--delay:0ms">
+    <div class="c-vignette"></div>
+
+    <figure class="c-img" style="width:74%;aspect-ratio:16/9;top:5%;left:2%;transform:rotate(-1.2deg)">
+      <img src="https://images.unsplash.com/photo-1464820453369-31d2c0b651af?w=900" alt="" loading="lazy">
+    </figure>
+    <figure class="c-img" style="width:44%;aspect-ratio:1;top:34%;right:3%;transform:rotate(2.8deg)">
+      <img src="https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=600" alt="" loading="lazy">
+    </figure>
+    <!-- tiny bleed right -->
+    <figure class="c-img" style="width:52%;aspect-ratio:4/3;top:57%;right:-8%;transform:rotate(-1.8deg)">
+      <img src="https://images.unsplash.com/photo-1411403064-64c327d9a2cf?w=600" alt="" loading="lazy">
+    </figure>
+
+    <div class="c-rule" style="top:30%;left:14px;right:16px"></div>
+
+    <div class="c-hl" style="top:32%;left:18px;max-width:38%">
+      <span class="c-src">Reuters</span>
+      <p class="c-txt">Sea level rise projections revised upward for major coastal cities</p>
+    </div>
+
+    <div class="c-hl" style="top:43%;right:24px;max-width:34%;text-align:right">
+      <span class="c-src">YouTube</span>
+      <p class="c-txt">How carbon capture at scale actually works</p>
+    </div>
+
+    <div class="c-hl" style="top:55%;left:26px;max-width:40%">
+      <span class="c-src">Wikipedia</span>
+      <p class="c-txt sm">Global average temperature now 1.3°C above pre-industrial baseline — highest in 125,000 years</p>
+    </div>
+
+    <div class="c-hl" style="top:64%;right:14px;max-width:38%;text-align:right">
+      <span class="c-src">Science</span>
+      <p class="c-txt">EU carbon border tax enters second phase, covering heavy industry</p>
+    </div>
+
+    <div class="c-rule" style="top:78%;left:14px;right:16px"></div>
+
+    <h2 class="c-topic" style="top:10%;left:18px;right:18px">Climate<br>Change</h2>
+
+    <p class="c-desc" style="top:25%;left:18px;right:22px;max-width:76%">
+      The gap between climate commitments and actual trajectories is widening even as clean energy accelerates.
+    </p>
+
+    <div class="c-hl" style="top:75%;left:18px;max-width:36%">
+      <span class="c-src">Hacker News</span>
+      <p class="c-txt">Modeling tipping points: new Arctic feedback loop simulation</p>
+    </div>
+
+    <div class="c-related" style="bottom:2%;left:18px">
+      <span class="c-rel-label">See also</span>
+      <span class="c-rel-tag">Heatwaves</span>
+      <span class="c-rel-tag">Energy</span>
+      <span class="c-rel-tag">Space</span>
+    </div>
+    <div class="c-stat" style="bottom:2%;right:14px">5 sources · 4 connections</div>
+  </a>
+
+  <a class="card" href="#" style="--delay:55ms">
+    <div class="c-vignette"></div>
+
+    <!-- slight bleed left -->
+    <figure class="c-img" style="width:62%;aspect-ratio:1;top:5%;left:-8%;transform:rotate(-2.5deg)">
+      <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=900" alt="" loading="lazy">
+    </figure>
+    <figure class="c-img" style="width:38%;aspect-ratio:2/3;top:3%;right:2%;transform:rotate(3.2deg)">
+      <img src="https://images.unsplash.com/photo-1457364559154-aa2644600ebb?w=500" alt="" loading="lazy">
+    </figure>
+    <figure class="c-img" style="width:50%;aspect-ratio:1;top:56%;right:3%;transform:rotate(2deg)">
+      <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600" alt="" loading="lazy">
+    </figure>
+
+    <div class="c-rule" style="top:29%;left:14px;right:16px"></div>
+
+    <div class="c-hl" style="top:33%;right:16px;max-width:40%;text-align:right">
+      <span class="c-src">NASA</span>
+      <p class="c-txt">Artemis timeline updated as lunar gateway hardware clears review</p>
+    </div>
+
+    <div class="c-hl" style="top:42%;left:30px;max-width:35%">
+      <span class="c-src">Reuters</span>
+      <p class="c-txt">Private launch cadence hits record pace in the first quarter</p>
+    </div>
+
+    <div class="c-hl" style="top:52%;right:18px;max-width:41%;text-align:right">
+      <span class="c-src">Wikipedia</span>
+      <p class="c-txt sm">Over 8,000 objects tracked in low Earth orbit — debris management an active policy crisis</p>
+    </div>
+
+    <div class="c-hl" style="top:63%;left:14px;max-width:39%">
+      <span class="c-src">Ars Technica</span>
+      <p class="c-txt">First in-space manufacturing of optical fibre yields commercial-grade results</p>
+    </div>
+
+    <div class="c-rule" style="top:77%;left:14px;right:16px"></div>
+
+    <h2 class="c-topic" style="top:11%;left:18px;right:18px">Space</h2>
+
+    <p class="c-desc" style="top:23%;left:18px;right:22px;max-width:76%">
+      Commercial spaceflight is democratising orbit while raising urgent questions about debris and militarisation.
+    </p>
+
+    <div class="c-hl" style="top:75%;left:22px;max-width:32%">
+      <span class="c-src">Hacker News</span>
+      <p class="c-txt">What reusable rockets actually changed about orbital economics</p>
+    </div>
+
+    <div class="c-related" style="bottom:2%;right:14px;justify-content:flex-end">
+      <span class="c-rel-label">See also</span>
+      <span class="c-rel-tag">Climate</span>
+      <span class="c-rel-tag">AI</span>
+    </div>
+    <div class="c-stat" style="bottom:2%;left:14px">5 sources · 3 connections</div>
+  </a>
+
+</main>
+
+<span class="proto-badge" aria-hidden="true">prototype</span>
+<footer class="site-footer">Nexus · powered by Puter for AI · open source</footer>
+
+<script>
+  document.querySelectorAll('.card').forEach((card) => {
+    const headlineLayouts = [
+      { gridColumn: '1 / 3', gridRow: '4' },
+      { gridColumn: '3 / 5', gridRow: '4' },
+      { gridColumn: '1 / 2', gridRow: '5' },
+      { gridColumn: '2 / 3', gridRow: '5' },
+      { gridColumn: '3 / 5', gridRow: '5' }
+    ];
+    card.querySelectorAll('.c-hl').forEach((headline, index) => {
+      const layout = headlineLayouts[index % headlineLayouts.length];
+      Object.assign(headline.style, layout, {
+        top: 'auto',
+        right: 'auto',
+        bottom: 'auto',
+        left: 'auto',
+        maxWidth: 'none',
+        textAlign: 'left'
+      });
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.querySelectorAll('.c-img img').forEach((img) => { img.style.transform = ''; });
+    });
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width)  * 2 - 1;
+      const y = ((e.clientY - r.top)  / r.height) * 2 - 1;
+      card.querySelectorAll('.c-img img').forEach((img, i) => {
+        const d = 0.5 + i * 0.25;
+        img.style.transform = `scale(1.04) translate(${x * 7 * d}px, ${y * 4 * d}px)`;
+      });
+    });
+  });
+</script>
+</body>
+</html>
