@@ -1,0 +1,411 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nexus topic page prototype">
+  <title>Nexus Topic Prototype</title>
+  <style>
+    :root {
+      --bg: #f5f1e8; --bg-2: #e8eee7; --ink: #11151b; --muted: #626b75; --quiet: #89919a;
+      --panel: rgba(255,254,249,0.82); --panel-strong: #fffdf8; --line: rgba(17,21,27,0.13);
+      --accent: #174f3f; --accent-2: #a53e2f; --glow: rgba(23,79,63,0.18);
+      --shadow: 0 22px 70px rgba(38,42,49,0.12);
+      color-scheme: light;
+      font-family: "Aptos","Inter","Segoe UI",system-ui,sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #10130f; --bg-2: #171d18; --ink: #f2eee4; --muted: #aeb8ad; --quiet: #798579;
+      --panel: rgba(22,27,24,0.82); --panel-strong: #151a17; --line: rgba(242,238,228,0.13);
+      --accent: #7cffc4; --accent-2: #ff8d6b; --glow: rgba(124,255,196,0.18);
+      --shadow: 0 24px 80px rgba(0,0,0,0.36);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--bg); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 18% 6%, var(--glow), transparent 32rem),
+        linear-gradient(135deg, var(--bg) 0%, var(--bg-2) 52%, var(--bg) 100%);
+      color: var(--ink);
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background:
+        linear-gradient(90deg, color-mix(in srgb, var(--ink), transparent 96%) 1px, transparent 1px),
+        linear-gradient(180deg, color-mix(in srgb, var(--ink), transparent 96%) 1px, transparent 1px);
+      background-size: 68px 68px;
+      mask-image: linear-gradient(180deg, #000 0%, transparent 86%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .shell { width: min(1520px, calc(100vw - 32px)); margin: 0 auto; padding: 18px 0 60px; }
+    .topbar {
+      position: sticky; top: 12px; z-index: 30;
+      display: grid; grid-template-columns: 168px minmax(220px,1fr) auto;
+      gap: 12px; align-items: center; min-height: 58px; margin-bottom: 18px;
+      padding: 8px 10px 8px 16px; border: 1px solid var(--line); border-radius: 10px;
+      background: color-mix(in srgb, var(--panel), transparent 5%);
+      box-shadow: 0 14px 36px rgba(35,38,42,0.1); backdrop-filter: blur(18px);
+    }
+    .wordmark { font-size: 1.34rem; font-weight: 950; }
+    .wordmark span { display: inline-block; margin-left: 8px; color: var(--accent); font-size: 0.58rem; font-weight: 850; letter-spacing: 0.1em; text-transform: uppercase; vertical-align: middle; }
+    .topic-picker { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .topic-picker::-webkit-scrollbar { display: none; }
+    .topic-tab, .ghost-button, .solid-button, .filter-chip, .theme-toggle {
+      min-height: 38px; border: 1px solid var(--line); border-radius: 8px;
+      background: color-mix(in srgb, var(--panel-strong), transparent 22%);
+      color: var(--ink); padding: 0 12px; font-size: 0.74rem; font-weight: 830;
+      letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; white-space: nowrap;
+      transition: transform 150ms ease, border-color 150ms ease, background 150ms ease, color 150ms ease;
+    }
+    .topic-tab:hover, .ghost-button:hover, .filter-chip:hover, .theme-toggle:hover {
+      border-color: color-mix(in srgb, var(--accent), transparent 46%); color: var(--accent); transform: translateY(-1px);
+    }
+    .topic-tab.is-active, .filter-chip.is-active, .solid-button { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+    .nav-actions { display: flex; gap: 8px; justify-content: flex-end; }
+    .hero { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(330px,0.34fr); gap: 16px; margin-bottom: 16px; }
+    .hero-main, .signal-card, .forum-panel, .sources-panel, .connection-panel {
+      border: 1px solid var(--line); background: var(--panel); box-shadow: var(--shadow); backdrop-filter: blur(14px);
+    }
+    .hero-main { position: relative; min-height: 330px; border-radius: 14px; padding: clamp(24px,4vw,48px); overflow: hidden; }
+    .hero-main::before, .graph-card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 24%, var(--accent) 0 3px, transparent 4px),
+        radial-gradient(circle at 42% 18%, var(--accent-2) 0 2px, transparent 3px),
+        radial-gradient(circle at 76% 32%, var(--accent) 0 3px, transparent 4px),
+        radial-gradient(circle at 28% 72%, var(--accent) 0 2px, transparent 3px),
+        radial-gradient(circle at 62% 78%, var(--accent-2) 0 3px, transparent 4px),
+        linear-gradient(28deg, transparent 12%, color-mix(in srgb, var(--accent), transparent 84%) 12.2%, transparent 12.6%),
+        linear-gradient(150deg, transparent 34%, color-mix(in srgb, var(--accent), transparent 86%) 34.2%, transparent 34.7%),
+        linear-gradient(100deg, transparent 56%, color-mix(in srgb, var(--accent-2), transparent 86%) 56.2%, transparent 56.7%);
+      opacity: 0.46; mask-image: linear-gradient(90deg, transparent 0%, #000 45%, #000 100%);
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+    @keyframes drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(16px,-8px,0); } }
+    .hero-content { position: relative; z-index: 1; }
+    .kicker, .meta, .section-label, .source-type, .citation-label {
+      margin: 0; color: var(--accent); font-size: 0.7rem; font-weight: 860; letter-spacing: 0.11em; text-transform: uppercase;
+    }
+    h1 { max-width: 11ch; margin: 12px 0 0; font-size: clamp(4rem,10vw,10.4rem); font-weight: 950; line-height: 0.82; }
+    .lede { max-width: 720px; margin: 22px 0 0; color: var(--muted); font-size: clamp(1.03rem,1.35vw,1.24rem); line-height: 1.42; }
+    .hero-side { display: grid; gap: 12px; }
+    .signal-card { position: relative; display: grid; align-content: center; min-height: 98px; border-radius: 12px; padding: 17px; overflow: hidden; }
+    .signal-card span { margin-top: 8px; color: var(--quiet); font-size: 0.75rem; font-weight: 780; letter-spacing: 0.07em; text-transform: uppercase; }
+    .graph-card { min-height: 132px; }
+    .layout { display: grid; grid-template-columns: minmax(0,0.92fr) minmax(420px,0.58fr); gap: 16px; align-items: start; }
+    .forum-panel, .sources-panel, .connection-panel { border-radius: 14px; overflow: hidden; }
+    .panel-head { display: flex; gap: 12px; align-items: end; justify-content: space-between; padding: 18px; border-bottom: 1px solid var(--line); }
+    .panel-head h2 { margin: 4px 0 0; font-size: clamp(1.65rem,3vw,2.7rem); font-weight: 930; line-height: 0.95; }
+    .forum-list { display: grid; gap: 12px; padding: 14px; }
+    .forum-post {
+      display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 12px;
+      border: 1px solid var(--line); border-radius: 12px;
+      background: color-mix(in srgb, var(--panel-strong), transparent 18%);
+      padding: 14px; transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .forum-post:hover { border-color: color-mix(in srgb, var(--accent), transparent 46%); box-shadow: 0 18px 46px var(--glow); transform: translateY(-2px); }
+    .vote-stack { display: grid; justify-items: center; align-content: start; gap: 4px; color: var(--accent); font-size: 0.76rem; font-weight: 900; }
+    .vote-arrow { width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 999px; display: grid; place-items: center; background: color-mix(in srgb, var(--panel), transparent 18%); }
+    .post-title { margin: 7px 0 0; font-size: clamp(1.18rem,2vw,1.74rem); font-weight: 920; line-height: 1.02; }
+    .post-copy { margin: 9px 0 0; color: var(--muted); font-size: 0.96rem; line-height: 1.42; }
+    .citation-row, .post-actions, .connection-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .post-chip, .citation-link, .connection-link, .source-pill {
+      display: inline-flex; align-items: center; min-height: 29px; max-width: 100%;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: color-mix(in srgb, var(--panel-strong), transparent 28%);
+      color: var(--ink); padding: 0 10px; font-size: 0.76rem; font-weight: 780;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .citation-link { color: var(--accent); }
+    .source-pill:nth-child(3n+2), .connection-link:nth-child(3n+2) { color: var(--accent-2); }
+    .right-rail { display: grid; gap: 16px; position: sticky; top: 88px; }
+    .post-input { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 14px; border-top: 1px solid var(--line); }
+    .post-input input {
+      min-width: 0; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; outline: none;
+      background: color-mix(in srgb, var(--panel-strong), transparent 18%); color: var(--ink); padding: 0 12px;
+    }
+    .post-input input:focus { border-color: color-mix(in srgb, var(--accent), transparent 36%); box-shadow: 0 0 0 3px var(--glow); }
+    .source-mosaic {
+      display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); grid-auto-rows: 116px;
+      grid-auto-flow: dense; gap: 10px; padding: 12px;
+    }
+    .source-card {
+      position: relative; display: flex; min-height: 0; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 10px; background: var(--panel-strong); color: var(--ink);
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .source-card:hover { border-color: color-mix(in srgb, var(--accent-2), transparent 38%); box-shadow: 0 18px 44px color-mix(in srgb, var(--accent-2), transparent 84%); transform: translateY(-2px); }
+    .source-card[data-size="small"] { grid-column: span 2; grid-row: span 1; }
+    .source-card[data-size="medium"], .source-card[data-size="large"] { grid-column: span 2; grid-row: span 2; }
+    .source-card[data-size="hero"] { grid-column: span 4; grid-row: span 2; }
+    .source-card.is-hidden { display: none; }
+    .visual-card img { width: 100%; height: 100%; object-fit: cover; }
+    .video-card::before { content: ""; position: absolute; left: 50%; top: 50%; z-index: 1; width: 50px; height: 50px; border-radius: 999px; background: rgba(255,255,255,0.86); box-shadow: 0 12px 28px rgba(20,23,29,0.24); transform: translate(-50%,-50%); }
+    .video-card::after { content: ""; position: absolute; left: 50%; top: 50%; z-index: 2; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 16px solid #11151b; transform: translate(-34%,-50%); }
+    .source-caption { position: absolute; left: 10px; right: 10px; bottom: 10px; margin: 0; border-radius: 8px; background: rgba(18,22,28,0.74); color: #fff; padding: 8px 9px; font-size: 0.78rem; font-weight: 760; line-height: 1.2; backdrop-filter: blur(10px); }
+    .text-card { flex-direction: column; justify-content: space-between; padding: 13px; }
+    .text-card[data-type="reddit"], .text-card[data-type="hackernews"] { background: linear-gradient(135deg, color-mix(in srgb, var(--accent), transparent 88%), transparent 60%), var(--panel-strong); }
+    .text-card[data-type="news"] { background: linear-gradient(135deg, color-mix(in srgb, var(--accent-2), transparent 86%), transparent 58%), var(--panel-strong); }
+    .source-card h3 { margin: 8px 0 0; font-size: clamp(1rem,1.35vw,1.34rem); font-weight: 920; line-height: 1.03; }
+    .source-note { margin: 11px 0 0; color: var(--muted); font-size: 0.84rem; line-height: 1.32; }
+    .filter-row { display: flex; gap: 7px; overflow-x: auto; padding: 0 12px 12px; scrollbar-width: none; }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .filter-chip { min-height: 31px; padding: 0 10px; font-size: 0.67rem; }
+    .connection-panel { margin-top: 16px; padding: 18px; }
+    .connection-panel h2 { margin: 5px 0 0; font-size: clamp(1.55rem,3vw,2.35rem); line-height: 0.96; }
+    .empty { margin: 14px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); padding: 14px; }
+
+    /* ── Floating AI pill ── */
+    .ai-float {
+      position: fixed; bottom: 24px; left: 24px; z-index: 50;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+    }
+    .ai-float-answer {
+      width: 300px; border: 1px solid var(--line); border-radius: 12px;
+      background: color-mix(in srgb, var(--panel-strong), transparent 4%);
+      backdrop-filter: blur(20px); box-shadow: var(--shadow);
+      padding: 12px 14px;
+      opacity: 0; transform: translateY(6px); pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms ease;
+      font-size: 0.86rem; color: var(--muted); line-height: 1.42;
+    }
+    .ai-float-answer.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .ai-float-answer-label { display: block; margin-bottom: 6px; font-size: 0.66rem; font-weight: 860; letter-spacing: 0.11em; text-transform: uppercase; color: var(--accent); }
+
+    /* the morphing pill */
+    .ai-float-pill {
+      display: flex; align-items: center;
+      height: 52px; width: 52px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--panel-strong), transparent 4%);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 6px 24px var(--glow), var(--shadow);
+      overflow: hidden; cursor: pointer;
+      transition:
+        width 380ms cubic-bezier(0.34, 1.46, 0.64, 1),
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+    }
+    .ai-float-pill:hover,
+    .ai-float-pill.is-open {
+      width: 300px; cursor: default;
+      border-color: color-mix(in srgb, var(--accent), transparent 40%);
+      box-shadow: 0 10px 36px var(--glow), var(--shadow);
+    }
+
+    /* icon stays on the left */
+    .ai-float-icon {
+      flex-shrink: 0; width: 52px; height: 52px;
+      display: grid; place-items: center;
+      color: var(--accent); cursor: pointer;
+      border: none; background: none; padding: 0;
+    }
+    .ai-float-icon svg { width: 26px; height: 26px; overflow: visible; }
+    .radar-sweep { transform-origin: 20px 20px; animation: radar-rotate 3s linear infinite; }
+    @keyframes radar-rotate { to { transform: rotate(360deg); } }
+
+    /* input rolls in as the pill expands */
+    .ai-float-input-wrap {
+      flex: 1; display: flex; align-items: center; gap: 7px;
+      padding-right: 10px; min-width: 0;
+      opacity: 0;
+      transition: opacity 180ms ease 0ms;
+    }
+    .ai-float-pill:hover .ai-float-input-wrap,
+    .ai-float-pill.is-open .ai-float-input-wrap {
+      opacity: 1;
+      transition-delay: 200ms;
+    }
+    .ai-float-input-wrap input {
+      flex: 1; min-width: 0; height: 34px;
+      border: none; outline: none; background: transparent;
+      color: var(--ink); padding: 0; font: inherit; font-size: 0.9rem;
+    }
+    .ai-float-submit {
+      flex-shrink: 0; min-height: 30px; padding: 0 11px;
+      border: 1px solid var(--accent); border-radius: 999px;
+      background: var(--accent); color: var(--bg);
+      font-size: 0.72rem; font-weight: 860; letter-spacing: 0.06em; text-transform: uppercase;
+      cursor: pointer; white-space: nowrap;
+      transition: opacity 140ms ease;
+    }
+    .ai-float-submit:hover { opacity: 0.82; }
+
+    @media (max-width: 1180px) { .hero, .layout { grid-template-columns: 1fr; } .right-rail { position: static; } }
+    @media (max-width: 820px) { .topbar { grid-template-columns: 1fr; } .nav-actions { justify-content: stretch; } .nav-actions a, .nav-actions button { flex: 1; } .forum-post, .post-input { grid-template-columns: 1fr; } .vote-stack { grid-template-columns: repeat(3,auto); justify-content: start; align-items: center; } }
+    @media (max-width: 620px) { h1 { max-width: 100%; font-size: clamp(3.3rem,17vw,5.5rem); } .source-mosaic { grid-template-columns: 1fr; grid-auto-rows: auto; } .source-card[data-size] { grid-column: span 1; grid-row: auto; min-height: 214px; } .text-card { min-height: 196px; } .ai-float-pill:hover, .ai-float-pill.is-open { width: 260px; } .ai-float-answer { width: 260px; } }
+  </style>
+</head>
+<body>
+  <main class="shell" id="app"><p class="empty">Loading…</p></main>
+  <script>
+    const sourceLabels={hackernews:"Hacker News",image:"Image",nasa:"NASA",news:"News",reddit:"Reddit",wikipedia:"Wikipedia",youtube:"YouTube"};
+    const typeOrder=["all","reddit","hackernews","youtube","news","wikipedia","image","nasa"];
+    function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+    function getParam(k){return new URLSearchParams(window.location.search).get(k);}
+    function host(u){try{return new URL(u).hostname.replace(/^www\./,"");}catch{return"source";}}
+    function sourceName(s){return s.sourceName||s.channel||sourceLabels[s.type]||host(s.url);}
+    function truncate(v,max){const t=String(v||"");return t.length>max?`${t.slice(0,max-1).trimEnd()}...`:t;}
+    function youtubeThumb(s){const m=String(s.url||"").match(/[?&]v=([^&]+)/)||String(s.url||"").match(/youtu\.be\/([^?]+)/);return m?`https://img.youtube.com/vi/${m[1]}/hqdefault.jpg`:s.imageUrl;}
+    function hashText(t){return[...String(t||"")].reduce((s,c)=>s+c.charCodeAt(0),0);}
+    function formatDate(v){const d=new Date(v);return Number.isNaN(d.getTime())?"recently":d.toLocaleDateString(undefined,{month:"short",day:"numeric"});}
+    function makeHeadline(topic,seed,i){const a=[`The internet is arguing about what ${topic.name} really changes next`,`Why ${topic.name} keeps showing up in unrelated conversations`,`${topic.name}: the thread that explains the larger pattern`,`Everyone is missing this one connection around ${topic.name}`];return a[(hashText(seed)+i)%a.length];}
+
+    function createSourceCard(src){
+      const card=document.createElement("a");card.className="source-card";card.href=src.url;card.target="_blank";card.rel="noopener noreferrer";
+      card.dataset.type=src.type;card.dataset.size=src.type==="wikipedia"?"large":src.blockSize||"medium";
+      const img=src.type==="youtube"?youtubeThumb(src):src.imageUrl;
+      if((src.type==="image"||src.type==="nasa"||src.type==="youtube")&&img){
+        card.classList.add("visual-card");if(src.type==="youtube")card.classList.add("video-card");
+        const i=el("img");i.src=img;i.alt=src.title||sourceName(src);i.loading="lazy";i.decoding="async";
+        card.append(i,el("p","source-caption",`${sourceName(src)} / ${truncate(src.title,92)}`));return card;
+      }
+      card.classList.add("text-card");
+      card.append(el("p","source-type",`${sourceName(src)} / ${sourceLabels[src.type]||"Source"}`),el("h3",null,src.title||"Untitled"),el("p","source-note",src.lede||src.quote||src.excerpt||host(src.url)));
+      return card;
+    }
+
+    function createForumPost(topic,item,index,type){
+      const post=el("article","forum-post");const score=80+(hashText(item.text||item.title||topic.name)%920);
+      const votes=el("div","vote-stack");votes.append(el("span","vote-arrow","^"),el("span",null,String(score)),el("span","vote-arrow","v"));
+      const body=el("div");
+      body.append(el("p","meta",`${item.askedBy||item.postedBy||sourceName(item)} / ${type} / ${formatDate(item.createdAt)}`),el("h2","post-title",item.text||makeHeadline(topic,item.title,index)),el("p","post-copy",item.answer||item.title||"A public thread collecting arguments, evidence, and source links."));
+      const actions=el("div","post-actions");actions.append(el("span","post-chip",`${3+(score%48)} comments`),el("span","post-chip","save"),el("span","post-chip","share"));body.append(actions);
+      const citations=el("div","citation-row");
+      (item.sources||(item.url?[item]:[])).slice(0,3).forEach((s,i)=>{const a=document.createElement("a");a.className="citation-link";a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=s.title||`Source ${i+1}`;citations.append(a);});
+      if(citations.children.length)body.append(citations);
+      post.append(votes,body);return post;
+    }
+
+    function createForumItems(topic){
+      const posts=(topic.posts||[]).map(p=>({...p,kind:"post"}));
+      const questions=(topic.questions||[]).map(q=>({...q,kind:"question"}));
+      const sources=(topic.sources||[]).filter(s=>["reddit","hackernews","news","youtube"].includes(s.type)).slice(0,4).map(s=>({...s,text:makeHeadline(topic,s.title,hashText(s.title)),answer:s.title,kind:s.type}));
+      return[...posts,...questions,...sources];
+    }
+
+    function render(topics,activeId){
+      const topic=topics.find(t=>t.id===activeId)||topics[0];
+      const byId=new Map(topics.map(t=>[t.id,t]));
+      const app=document.getElementById("app");app.replaceChildren();
+      document.title=`${topic.name} / Nexus Topic Prototype`;
+
+      const topbar=el("header","topbar");
+      const wordmark=document.createElement("a");wordmark.className="wordmark";wordmark.href="/index.html";wordmark.innerHTML="NEXUS <span>prototype</span>";
+      const picker=el("nav","topic-picker");
+      topics.forEach(t=>{const a=document.createElement("a");a.className=t.id===topic.id?"topic-tab is-active":"topic-tab";a.href=`?id=${encodeURIComponent(t.id)}`;a.textContent=t.name;picker.append(a);});
+      const actions=el("div","nav-actions");
+      const theme=el("button","theme-toggle","dark");theme.type="button";
+      const live=document.createElement("a");live.className="ghost-button";live.href=`/topic.html?id=${encodeURIComponent(topic.id)}`;live.textContent="live page";
+      const map=document.createElement("a");map.className="solid-button";map.href="/map.html";map.textContent="map";
+      actions.append(theme,live,map);topbar.append(wordmark,picker,actions);
+
+      const hero=el("section","hero"),heroMain=el("section","hero-main"),heroContent=el("div","hero-content");
+      const sourceStrip=el("div","citation-row");
+      [...new Set((topic.sources||[]).map(s=>s.type))].forEach(t=>sourceStrip.append(el("span","source-pill",sourceLabels[t]||t)));
+      heroContent.append(el("p","kicker","ai-powered social forum"),el("h1",null,topic.name),el("p","lede","A public conversation board with the wider internet attached. Posts lead the experience; AI search floats nearby as a tool for tracing claims, finding sources, and understanding the hidden topic graph."),sourceStrip);
+      heroMain.append(heroContent);
+      const heroSide=el("aside","hero-side");
+      const graph=el("div","signal-card graph-card");graph.append(el("p","kicker","ambient graph"),el("span",null,"The connection layer becomes the Nexus signature texture."));heroSide.append(graph);
+      hero.append(heroMain,heroSide);
+
+      const layout=el("section","layout"),forum=el("section","forum-panel"),forumHead=el("div","panel-head"),forumCopy=el("div");
+      forumCopy.append(el("p","section-label","social layer"),el("h2",null,"What people are saying"));forumHead.append(forumCopy);
+      const forumList=el("section","forum-list");
+      createForumItems(topic).forEach((item,i)=>forumList.append(createForumPost(topic,item,i,item.kind||"post")));
+      const postInput=el("form","post-input"),input=document.createElement("input");
+      input.placeholder="Start a thread";input.setAttribute("aria-label","Start a thread");
+      const postButton=el("button","solid-button","Post");postButton.type="submit";
+      postInput.append(input,postButton);
+      postInput.addEventListener("submit",e=>{e.preventDefault();const t=input.value.trim();if(!t)return;forumList.prepend(createForumPost(topic,{text:t,postedBy:"you",createdAt:new Date().toISOString(),kind:"post"},0,"post"));input.value="";});
+      forum.append(forumHead,forumList,postInput);
+
+      const rail=el("aside","right-rail");
+      const sources=el("section","sources-panel"),sourceHead=el("div","panel-head"),sourceCopy=el("div");
+      sourceCopy.append(el("p","section-label","internet evidence"),el("h2",null,"Source front page"));sourceHead.append(sourceCopy);
+      const filters=el("div","filter-row");
+      typeOrder.filter(t=>t==="all"||(topic.sources||[]).some(s=>s.type===t)).forEach(t=>{const b=el("button",t==="all"?"filter-chip is-active":"filter-chip",t==="all"?"All":sourceLabels[t]||t);b.type="button";b.dataset.filter=t;filters.append(b);});
+      const mosaic=el("section","source-mosaic");
+      (topic.sources||[]).forEach(s=>mosaic.append(createSourceCard(s)));
+      filters.addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filters.querySelectorAll(".filter-chip").forEach(c=>c.classList.remove("is-active"));b.classList.add("is-active");const f=b.dataset.filter;mosaic.querySelectorAll(".source-card").forEach(c=>c.classList.toggle("is-hidden",f!=="all"&&c.dataset.type!==f));});
+      sources.append(sourceHead,filters,mosaic);rail.append(sources);layout.append(forum,rail);
+
+      const connections=el("section","connection-panel");
+      connections.append(el("p","section-label","topic graph"),el("h2",null,"The wider conversation"));
+      const connectionList=el("div","connection-list");
+      (topic.connections||[]).forEach(id=>{const lt=byId.get(id);const a=document.createElement("a");a.className="connection-link";a.href=`?id=${encodeURIComponent(id)}`;a.textContent=lt?.name||id.replace(/-/g," ");connectionList.append(a);});
+      connections.append(connectionList);
+      app.append(topbar,hero,layout,connections);
+
+      /* ── Floating AI pill widget ── */
+      document.querySelector(".ai-float")?.remove();
+      const aiFloat=el("div","ai-float");
+
+      const aiAnswer=el("div","ai-float-answer");
+      const aiAnswerLabel=el("span","ai-float-answer-label","graph answer");
+      const aiAnswerText=el("p",null,"Ask anything about this topic.");
+      aiAnswerText.style.margin="0";
+      aiAnswer.append(aiAnswerLabel,aiAnswerText);
+
+      const aiPill=el("div","ai-float-pill");
+      aiPill.setAttribute("role","search");
+
+      const aiIconBtn=el("button","ai-float-icon");
+      aiIconBtn.type="button";aiIconBtn.setAttribute("aria-label","Ask the graph");
+      aiIconBtn.innerHTML=`<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="16" stroke="currentColor" stroke-opacity="0.25" stroke-width="0.8"/>
+        <circle cx="20" cy="20" r="10.5" stroke="currentColor" stroke-opacity="0.2" stroke-width="0.7"/>
+        <circle cx="20" cy="20" r="5" stroke="currentColor" stroke-opacity="0.18" stroke-width="0.7"/>
+        <line x1="20" y1="4" x2="20" y2="36" stroke="currentColor" stroke-opacity="0.14" stroke-width="0.5"/>
+        <line x1="4" y1="20" x2="36" y2="20" stroke="currentColor" stroke-opacity="0.14" stroke-width="0.5"/>
+        <g class="radar-sweep">
+          <path d="M20 20 L36 20 A16 16 0 0 0 20 4 Z" fill="currentColor" fill-opacity="0.15"/>
+          <line x1="20" y1="20" x2="36" y2="20" stroke="currentColor" stroke-opacity="0.9" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+        <circle cx="20" cy="20" r="2.4" fill="currentColor"/>
+      </svg>`;
+
+      const aiInputWrap=el("div","ai-float-input-wrap");
+      const aiInput=document.createElement("input");
+      aiInput.type="text";aiInput.placeholder=`Ask about ${topic.name}…`;aiInput.setAttribute("aria-label",`Ask about ${topic.name}`);
+      const aiSubmit=el("button","ai-float-submit","Ask");aiSubmit.type="button";
+      aiInputWrap.append(aiInput,aiSubmit);
+      aiPill.append(aiIconBtn,aiInputWrap);
+      aiFloat.append(aiAnswer,aiPill);
+      document.body.append(aiFloat);
+
+      aiPill.addEventListener("mouseenter",()=>{setTimeout(()=>aiInput.focus(),210);});
+
+      aiIconBtn.addEventListener("click",e=>{
+        e.stopPropagation();
+        const wasOpen=aiPill.classList.contains("is-open");
+        aiPill.classList.toggle("is-open",!wasOpen);
+        if(!wasOpen)setTimeout(()=>aiInput.focus(),210);
+        else{aiAnswer.classList.remove("is-visible");}
+      });
+
+      function doSearch(){
+        const q=aiInput.value.trim();if(!q)return;
+        aiAnswerText.textContent=`Searching Reddit, news, YouTube, Wikipedia, and topic connections for "${q}"…`;
+        aiAnswer.classList.add("is-visible");
+        aiPill.classList.add("is-open");
+      }
+      aiSubmit.addEventListener("click",doSearch);
+      aiInput.addEventListener("keydown",e=>{if(e.key==="Enter")doSearch();if(e.key==="Escape"){aiPill.classList.remove("is-open");aiAnswer.classList.remove("is-visible");}});
+
+      document.addEventListener("click",e=>{
+        if(!aiFloat.contains(e.target)){aiPill.classList.remove("is-open");aiAnswer.classList.remove("is-visible");}
+      },{capture:true});
+
+      theme.addEventListener("click",()=>{const d=document.documentElement.dataset.theme==="dark";document.documentElement.dataset.theme=d?"light":"dark";theme.textContent=d?"dark":"light";});
+    }
+
+    const SEED=[{"id":"ai","name":"AI","sources":[{"type":"reddit","title":"What tasks do you trust your coding copilot with now?","url":"https://www.reddit.com/r/programming/comments/1d0r8u2/what_tasks_do_you_trust_your_coding_copilot_with/","blockSize":"small"},{"type":"youtube","title":"Day in the life with AI copilots in product teams","url":"https://www.youtube.com/watch?v=hBCRlHGo8nk","imageUrl":"https://img.youtube.com/vi/hBCRlHGo8nk/hqdefault.jpg","blockSize":"large"},{"type":"news","title":"Enterprises shift from AI pilots to workflow integration","url":"https://www.bloomberg.com/news/articles/2026-02-11/enterprises-shift-from-ai-pilots-to-workflow-integration","blockSize":"medium"},{"type":"image","title":"Collaborative software engineering workspace","url":"https://unsplash.com/photos/developers-working-at-monitors-Xq1ntWruZQI","imageUrl":"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80","blockSize":"hero"},{"type":"wikipedia","title":"Intelligent virtual assistant","url":"https://en.wikipedia.org/wiki/Intelligent_virtual_assistant","blockSize":"medium"},{"type":"hackernews","title":"Show HN: Internal copilot for legacy code modernization","url":"https://news.ycombinator.com/item?id=43922037","blockSize":"small"}],"questions":[{"id":"q-copilot-1","text":"Where do copilots create the most value today?","askedBy":"ori","answer":"Teams report the biggest wins in repetitive drafting, documentation updates, and first-pass code scaffolding rather than fully autonomous delivery.","sources":[{"title":"Enterprises shift from AI pilots to workflow integration","url":"https://www.bloomberg.com/news/articles/2026-02-11/enterprises-shift-from-ai-pilots-to-workflow-integration"},{"title":"What tasks do you trust your coding copilot with now?","url":"https://www.reddit.com/r/programming/comments/1d0r8u2/what_tasks_do_you_trust_your_coding_copilot_with/"}]},{"id":"q-copilot-2","text":"What still blocks broad adoption in large companies?","askedBy":"yael","answer":"Security controls, auditability, and integration with existing knowledge systems remain the main blockers, not model quality alone.","sources":[{"title":"Show HN: Internal copilot for legacy code modernization","url":"https://news.ycombinator.com/item?id=43922037"},{"title":"Intelligent virtual assistant","url":"https://en.wikipedia.org/wiki/Intelligent_virtual_assistant"}]}],"posts":[{"id":"p-copilot-1","text":"The productivity jump is real, but only after teams rewrite their review process.","postedBy":"shira","createdAt":"2026-04-27T07:50:00Z"}],"connections":["semiconductors","streaming","k-pop","artemis"],"nodeSize":4},{"id":"semiconductors","name":"Semiconductors","sources":[{"type":"reddit","title":"How export controls are reshaping AI chip supply chains","url":"https://www.reddit.com/r/geopolitics/comments/1bq9k3q/how_export_controls_are_reshaping_ai_chip_supply/","blockSize":"small"},{"type":"youtube","title":"Inside the global chip war: fabs, policy, and power","url":"https://www.youtube.com/watch?v=xMoADouJ8P4","imageUrl":"https://img.youtube.com/vi/xMoADouJ8P4/hqdefault.jpg","blockSize":"hero"},{"type":"news","title":"U.S. expands restrictions on advanced chip exports","url":"https://www.reuters.com/technology/us-expands-restrictions-advanced-chip-exports-2026-03-14/","blockSize":"medium"},{"type":"image","title":"Wafer fabrication line at a semiconductor plant","url":"https://unsplash.com/photos/1517077304055-6e89abbf09b0","imageUrl":"https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=1200&q=80","blockSize":"large"},{"type":"wikipedia","title":"CHIPS and Science Act","url":"https://en.wikipedia.org/wiki/CHIPS_and_Science_Act","blockSize":"medium"},{"type":"hackernews","title":"TSMC and geopolitics: why fabs are strategic assets","url":"https://news.ycombinator.com/item?id=43829102","blockSize":"small"}],"questions":[{"id":"q-chip-1","text":"Why are chip export controls now a top foreign-policy tool?","askedBy":"maya","answer":"Advanced chips sit at the center of AI and defense systems, so limiting access can slow military and industrial catch-up without direct conflict.","sources":[{"title":"U.S. expands restrictions on advanced chip exports","url":"https://www.reuters.com/technology/us-expands-restrictions-advanced-chip-exports-2026-03-14/"},{"title":"CHIPS and Science Act","url":"https://en.wikipedia.org/wiki/CHIPS_and_Science_Act"}]}],"posts":[{"id":"p-chip-1","text":"Semiconductors went from supply-chain story to full geopolitical doctrine in just a few years.","postedBy":"ronit","createdAt":"2026-04-26T10:15:00Z"}],"connections":["ai","artemis","fusion","black-sea"],"nodeSize":4}];
+    render(SEED,getParam("id")||"ai");
+  </script>
+</body>
+</html>
